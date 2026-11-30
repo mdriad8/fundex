@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { CONTACT_EMAIL, GOOGLE_FORM, allFields, makeReference, toGoogleFormData, validate, type Field, type FormDef } from './applications';
@@ -100,7 +100,18 @@ function FieldInput({ f, value, onChange, error }: { f: Field; value: Values[str
   );
 }
 
-export default function ApplicationForm({ def }: { def: FormDef }) {
+type Props = {
+  def: FormDef;
+  /** Shown above the consent checkboxes (e.g. links to the rules). */
+  consentIntro?: ReactNode;
+  /** Replaces the default collection notice. */
+  notice?: ReactNode;
+  /** Replaces the default success panel body; receives the reference. */
+  done?: (reference: string) => ReactNode;
+  submitLabel?: string;
+};
+
+export default function ApplicationForm({ def, consentIntro, notice, done, submitLabel = 'Submit application' }: Props) {
   const [values, setValues] = useState<Values>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<State>({ kind: 'idle' });
@@ -150,7 +161,7 @@ export default function ApplicationForm({ def }: { def: FormDef }) {
       await fetch(GOOGLE_FORM.action, { method: 'POST', mode: 'no-cors', body: toGoogleFormData(def, values, reference) });
       setState({ kind: 'done', id: reference });
     } catch {
-      setState({ kind: 'error', message: `We couldn’t send your application. Please check your connection and try again, or email ${CONTACT_EMAIL}.` });
+      setState({ kind: 'error', message: `We couldn’t send your form. Please check your connection and try again, or email ${CONTACT_EMAIL}.` });
     }
   }
 
@@ -158,10 +169,16 @@ export default function ApplicationForm({ def }: { def: FormDef }) {
     return (
       <div ref={doneRef} tabIndex={-1} role="status" className="rounded-3xl border-2 border-slate-900 bg-white p-8 sm:p-10 shadow-[8px_8px_0_#14b8a6] focus:outline-none">
         <CheckCircle2 className="text-teal-600" size={40} />
-        <h3 className="mt-4 font-display text-3xl font-black uppercase tracking-tight text-slate-900">Application received</h3>
-        <p className="mt-3 text-lg text-slate-700">
-          Thank you. Your reference is <span className="font-mono font-bold text-slate-900">{state.id}</span>. We review every application personally and will reply by email within about a week.
-        </p>
+        {done ? (
+          done(state.id)
+        ) : (
+          <>
+            <h3 className="mt-4 font-display text-3xl font-black uppercase tracking-tight text-slate-900">Application received</h3>
+            <p className="mt-3 text-lg text-slate-700">
+              Thank you. Your reference is <span className="font-mono font-bold text-slate-900">{state.id}</span>. We review every application personally and will reply by email within about a week.
+            </p>
+          </>
+        )}
         <Link to="/hackathon" className="mt-6 inline-flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wider text-teal-700 hover:text-teal-900">
           Back to Beyond the Prompt <ArrowRight size={16} />
         </Link>
@@ -195,6 +212,7 @@ export default function ApplicationForm({ def }: { def: FormDef }) {
       </div>
 
       <div className="mt-10 grid gap-4 border-t-2 border-dashed border-slate-200 pt-8">
+        {consentIntro && <div className="text-slate-700">{consentIntro}</div>}
         {fields.slice(consentStart).map((f) => (
           <FieldInput key={f.name} f={f} value={values[f.name]} onChange={set(f.name)} error={errors[f.name]} />
         ))}
@@ -202,11 +220,13 @@ export default function ApplicationForm({ def }: { def: FormDef }) {
 
       <div className="mt-8 rounded-2xl bg-slate-50 p-5 text-sm leading-relaxed text-slate-600">
         <p className="font-semibold text-slate-800">Collection notice</p>
+        {notice ?? (
         <p className="mt-1">
           Fundex Global Pty Ltd (Fund&rsquo;ex) collects these details to assess your application and to contact you about Beyond the Prompt 2027. They are stored in Fund&rsquo;ex&rsquo;s Google Workspace, which may hold data outside Australia. We never share applicant details with sponsors, and we only publish your name, photo or logo with your permission. You can ask to see, correct or delete your details at any time by emailing{' '}
           <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-teal-800 underline">{CONTACT_EMAIL}</a>. More in our{' '}
           <Link to="/privacy" className="font-semibold text-teal-800 underline">Privacy Policy</Link>.
         </p>
+        )}
       </div>
 
       {state.kind === 'error' && (
@@ -224,7 +244,7 @@ export default function ApplicationForm({ def }: { def: FormDef }) {
           </>
         ) : (
           <>
-            Submit application <ArrowRight className="transition-transform group-hover:translate-x-1" size={18} />
+            {submitLabel} <ArrowRight className="transition-transform group-hover:translate-x-1" size={18} />
           </>
         )}
       </button>

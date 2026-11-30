@@ -66,3 +66,41 @@ describe('validate', () => {
     expect(Object.keys(e).sort()).toEqual(['affiliationUrl', 'email', 'motivation', 'role']);
   });
 });
+
+describe('registration form', () => {
+  const ok = {
+    fullName: 'Ada Lovelace',
+    email: 'ada@example.edu',
+    country: 'Australia',
+    city: 'Melbourne',
+    livesInAustralia: 'Yes',
+    background: ['Student'],
+    experience: '0–3 months',
+    teamStatus: 'Please match me with a team',
+    heardFrom: 'University club or society',
+    referrer: 'Deakin Data Science Club',
+    adult: true,
+    acceptRules: true,
+  };
+
+  it('uses its own opening and consent fields', () => {
+    const names = allFields(forms.registration).map((f) => f.name);
+    expect(names[0]).toBe('fullName');
+    expect(names).toContain('acceptRules');
+    expect(names).not.toContain('agreeConduct');
+    expect(names.indexOf('adult')).toBeGreaterThan(names.indexOf('accessibility'));
+  });
+
+  it('accepts a complete registration and requires the declarations', () => {
+    expect(validate(forms.registration, ok)).toEqual({});
+    const e = validate(forms.registration, { ...ok, acceptRules: false, livesInAustralia: 'Maybe', background: [] });
+    expect(Object.keys(e).sort()).toEqual(['acceptRules', 'background', 'livesInAustralia']);
+  });
+
+  it('sends registrations as their own type with a REG reference', () => {
+    expect(makeReference('registration')).toMatch(/^BTP-REG-[A-HJ-NP-Z2-9]{6}$/);
+    const data = toGoogleFormData(forms.registration, ok, 'BTP-REG-TEST01');
+    expect(data.get(GOOGLE_FORM.entries.type)).toBe('Registration');
+    expect(data.get(GOOGLE_FORM.entries.answers)).toContain('Club, society or ambassador who told you: Deakin Data Science Club');
+  });
+});

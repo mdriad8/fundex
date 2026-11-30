@@ -28,7 +28,7 @@ import { EventBar, PREVIEW } from './hackathon/Layout';
  * and left out of the sitemap (they are linked from the main menu). hackathon.fundexglobal.vc redirects here (vercel.json).
  * Before launch: set PREVIEW = false and REG_URL to the registration form, then add the sitemap entries.
  */
-const REG_URL = '';
+const REG_URL = '/hackathon/register';
 
 const START = '2027-01-23T00:00:00Z';
 const END = '2027-01-25T00:00:00Z';
@@ -68,7 +68,7 @@ const levels = [
 const fields = ['Health & Wellbeing', 'Learning, Work & Opportunity', 'Climate, Energy & Resilience', 'Trust, Safety & Information', 'Communities, Access & Inclusion', 'Other / Open Innovation'];
 
 const milestones = [
-  { date: '1 Dec', title: 'Registration opens' },
+  { date: 'Now', title: 'Registration open' },
   { date: '4 · 11 · 18 Jan', title: 'Team-matching rounds' },
   { date: '20 Jan', title: 'Registration closes' },
   { date: '23 Jan', title: 'Hacking starts', big: true },
@@ -200,14 +200,14 @@ function RegisterButton({ light = false }: { light?: boolean }) {
     : 'bg-teal-400 text-slate-950 shadow-[6px_6px_0_#f0fdfa] hover:shadow-[3px_3px_0_#f0fdfa] hover:translate-x-[3px] hover:translate-y-[3px]';
   if (REG_URL) {
     return (
-      <a href={REG_URL} className={`${base} ${look}`}>
+      <Link to={REG_URL} className={`${base} ${look}`}>
         Register free <ArrowRight className="transition-transform group-hover:translate-x-1" size={18} />
-      </a>
+      </Link>
     );
   }
   return (
     <span className={`${base} ${look} cursor-default`} aria-disabled="true">
-      Registration opens 1 Dec
+      Registration closed
     </span>
   );
 }
@@ -252,7 +252,7 @@ export default function Hackathon() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#020617] via-[#04202a] to-[#0a3a3d]" />
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-[radial-gradient(ellipse_60%_70%_at_50%_100%,rgba(45,212,191,0.35),transparent_70%)]" />
         <Stars count={110} />
-        <Plane text="Registration opens 1 Dec" className="hidden sm:flex top-[3%]" />
+        <Plane text="Registration open" className="hidden sm:flex top-[3%]" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 pt-16 sm:pt-20 text-center">
           <div className="fade-up" style={fade(0)}>
@@ -695,7 +695,7 @@ export default function Hackathon() {
               </Reveal>
             ))}
           </div>
-          <p className="mt-6 font-mono text-xs text-slate-500">The full Official Rules, Privacy Notice and Code of Conduct will be linked here before registration opens.</p>
+          <p className="mt-6 font-mono text-xs text-slate-500">Read the full <Link to="/hackathon/rules" className="text-teal-700 underline hover:text-teal-900">Official Rules</Link>, <Link to="/hackathon/rules#conduct" className="text-teal-700 underline hover:text-teal-900">Code of Conduct</Link> and <Link to="/hackathon/privacy" className="text-teal-700 underline hover:text-teal-900">Privacy Notice</Link>.</p>
 
           <div id="faq" className="mx-auto mt-24 max-w-3xl">
             <Reveal className="mb-8">

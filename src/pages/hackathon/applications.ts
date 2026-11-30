@@ -1,5 +1,6 @@
 /**
- * Beyond the Prompt 2027: application forms (Campus Ambassador, Club, Community, University, Speaker).
+ * Beyond the Prompt 2027: website forms (participant Registration, plus Campus Ambassador, Club, Community, University and
+ * Speaker applications).
  *
  * People fill these in on our website. On submit, the answers are posted in the background to a private
  * Google Form ("Beyond the Prompt 2027 - Website applications", owned by Nahid's Google account), which
@@ -26,6 +27,7 @@ export const REF_PREFIX: Record<FormKind, string> = {
   community: 'COM',
   university: 'UNI',
   speaker: 'SPK',
+  registration: 'REG',
 };
 
 /** Short reference shown to the applicant and stored with the response, e.g. BTP-AMB-7K2Q9X. */
@@ -82,7 +84,7 @@ export type Field = {
   half?: boolean;
 };
 
-export type FormKind = 'ambassador' | 'club' | 'community' | 'university' | 'speaker';
+export type FormKind = 'ambassador' | 'club' | 'community' | 'university' | 'speaker' | 'registration';
 
 export type FormDef = {
   kind: FormKind;
@@ -90,6 +92,10 @@ export type FormDef = {
   short: string;
   intro: string;
   fields: Field[];
+  /** Replaces the shared opening fields (name, email, place, ...). */
+  start?: Field[];
+  /** Replaces the shared consent block. Its first field must be named 'adult'. */
+  end?: Field[];
 };
 
 const channels = ['LinkedIn', 'Instagram', 'Facebook', 'X / Twitter', 'WhatsApp or Telegram groups', 'Discord', 'University or club newsletter', 'In-person (classes, club meetings)', 'Other'];
@@ -204,9 +210,44 @@ export const forms: Record<FormKind, FormDef> = {
       { name: 'recordingOk', label: 'I agree to my session being recorded and published on Fund’ex channels.', type: 'checkbox', required: true },
     ],
   },
+  registration: {
+    kind: 'registration',
+    title: 'Registration',
+    short: 'Register for the free 48-hour AI & automation hackathon, 23–25 January 2027.',
+    intro: 'Open to everyone aged 18+, anywhere in the world. Beginners and no-code builders are welcome. About three minutes.',
+    start: [
+      { name: 'fullName', label: 'Full name', type: 'text', required: true, min: 2, max: 100, half: true },
+      { name: 'email', label: 'Email', type: 'email', required: true, max: 254, half: true, help: 'We send every event update to this address.' },
+      { name: 'country', label: 'Country you live in', type: 'text', required: true, max: 60, half: true },
+      { name: 'city', label: 'City', type: 'text', required: true, max: 60, half: true },
+      { name: 'livesInAustralia', label: 'Do you ordinarily live in Australia?', type: 'select', required: true, half: true, options: ['Yes', 'No'], help: 'Every prize team needs at least one contributing member who lives in Australia.' },
+      { name: 'timeZone', label: 'Time zone', type: 'text', max: 60, half: true, placeholder: 'e.g. AEDT, GMT+6, UTC−5' },
+    ],
+    fields: [
+      { name: 'background', label: 'Your background', type: 'multi', required: true, options: ['Student', 'Developer / engineer', 'Designer', 'Researcher', 'Professional (other field)', 'Entrepreneur / founder', 'Self-taught', 'Other'] },
+      { name: 'experience', label: 'Hands-on software or automation building experience', type: 'select', required: true, half: true, options: ['0–3 months', '4–12 months', '13–36 months', 'More than 36 months'], help: '12 months or less counts towards the Best Beginner-Led Team award.' },
+      { name: 'profileUrl', label: 'GitHub, LinkedIn or portfolio', type: 'url', max: 300, half: true, placeholder: 'https://' },
+      { name: 'skills', label: 'Skills you can bring', type: 'multi', options: ['Coding', 'AI / ML', 'No-code automation', 'Design / UX', 'Research / domain knowledge', 'Presenting'] },
+      { name: 'teamStatus', label: 'Team status', type: 'select', required: true, options: ['I have a full team that includes someone living in Australia', 'I have a partial team', 'Please match me with a team', 'Solo (I live in Australia)', 'Showcase entry (no Australian member, no cash prize)'] },
+      { name: 'matching', label: 'Team matching', type: 'select', options: ['I live in Australia and I’m happy to team up with international participants', 'I live in Australia and prefer teammates in Australia', 'I live outside Australia: please match me with an Australian teammate', 'I don’t need team matching'], help: 'Matching rounds run on 4, 11 and 18 January. Requests close on Sun 17 January (23:59 UTC).' },
+      { name: 'teamDetails', label: 'Team name and teammates’ emails', type: 'text', max: 400, help: 'Every teammate also registers individually.' },
+      { name: 'interest', label: 'Field of interest', type: 'select', half: true, options: ['Health & Wellbeing', 'Learning, Work & Opportunity', 'Climate, Energy & Resilience', 'Trust, Safety & Information', 'Communities, Access & Inclusion', 'Other / Open Innovation', 'Not sure yet'], help: 'For orientation and team matching only. There are no separate field prizes.' },
+      { name: 'heardFrom', label: 'How did you hear about us?', type: 'select', required: true, half: true, options: ['LinkedIn', 'Instagram', 'Facebook', 'X / Twitter', 'University club or society', 'Campus Ambassador', 'University, lecturer or newsletter', 'Community group (Discord, Slack, WhatsApp, Telegram)', 'Friend or colleague', 'Event listing website', 'Email from Fund’ex', 'Other'] },
+      { name: 'referrer', label: 'Club, society or ambassador who told you', type: 'text', max: 120, help: 'So we can thank the club or person who shared the event.' },
+      { name: 'accessibility', label: 'Accessibility or participation needs', type: 'textarea', max: 800, help: 'Tell us what would help you take part. Please don’t include medical details.' },
+    ],
+    end: [
+      { name: 'adult', label: 'I will be 18 or older on 23 January 2027.', type: 'checkbox', required: true },
+      { name: 'acceptRules', label: 'I have read the Official Rules (including the Code of Conduct) and the Privacy Notice, I meet the eligibility requirements, and I accept the Official Rules.', type: 'checkbox', required: true },
+      { name: 'matchingConsent', label: 'Optional: share my preferred name, skills, time zone and interests with potential teammates for team matching.', type: 'checkbox' },
+      { name: 'showcaseInterest', label: 'Optional: I’m interested in having my project considered for the public showcase. You will ask me separately before publishing anything.', type: 'checkbox' },
+      { name: 'recordingOk', label: 'Optional: I agree to appear in recordings of live sessions I join.', type: 'checkbox' },
+      { name: 'newsOptIn', label: 'Optional: email me about future Fund’ex events. I can unsubscribe at any time.', type: 'checkbox' },
+    ],
+  },
 };
 
-export const allFields = (def: FormDef): Field[] => [...commonStart, ...def.fields, ...commonEnd];
+export const allFields = (def: FormDef): Field[] => [...(def.start ?? commonStart), ...def.fields, ...(def.end ?? commonEnd)];
 
 /** Client-side check mirroring the receiver. Returns field -> message. */
 export function validate(def: FormDef, values: Record<string, unknown>): Record<string, string> {

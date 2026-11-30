@@ -4,12 +4,14 @@ import { Link, NavLink } from 'react-router-dom';
 import { Stars } from '../../components/hackathon/Sky';
 
 /** While true, hackathon pages are noindex (see src/pages/Hackathon.tsx). */
-export const PREVIEW = true;
+export const PREVIEW = false;
 
 const links = [
   { to: '/hackathon', label: 'Overview', end: true },
   { to: '/hackathon/contribute', label: 'Get involved' },
   { to: '/hackathon/ambassadors', label: 'Campus Ambassadors' },
+  { to: '/hackathon/rules', label: 'Rules' },
+  { to: '/hackathon/register', label: 'Register' },
 ];
 
 /** Sticky event bar shared by every Beyond the Prompt page (dates + section links). */
