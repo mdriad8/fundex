@@ -382,6 +382,22 @@
     8px 8px 0 #042f2e,
     10px 14px 28px rgba(0, 0, 0, 0.55);
 }
+.hk-flat {
+  color: #f0fdfa;
+  letter-spacing: -0.01em;
+  text-shadow: 3px 3px 0 #0f766e;
+}
+
+.hk-chunky-soft {
+  color: #f0fdfa;
+  text-shadow:
+    1px 1px 0 #2dd4bf,
+    2px 2px 0 #14b8a6,
+    3px 3px 0 #0f766e,
+    4px 4px 0 #134e4a,
+    6px 9px 18px rgba(0, 0, 0, 0.45);
+}
+
 .hk-chunky-dark {
   color: #0f172a;
   text-shadow:

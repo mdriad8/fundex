@@ -21,6 +21,9 @@ const HackathonApply = lazy(() => import('./pages/HackathonApply'));
 const HackathonRegister = lazy(() => import('./pages/HackathonRegister'));
 const HackathonRules = lazy(() => import('./pages/HackathonRules'));
 const HackathonPrivacy = lazy(() => import('./pages/HackathonPrivacy'));
+const HackathonSpeakers = lazy(() => import('./pages/HackathonSpeakers'));
+const HackathonPartners = lazy(() => import('./pages/HackathonPartners'));
+const HackathonTeam = lazy(() => import('./pages/HackathonTeam'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function AnimatedRoutes() {
@@ -42,6 +45,10 @@ function AnimatedRoutes() {
         <Route path="/hackathon/register" element={<HackathonRegister />} />
         <Route path="/hackathon/rules" element={<HackathonRules />} />
         <Route path="/hackathon/privacy" element={<HackathonPrivacy />} />
+        <Route path="/hackathon/speakers" element={<HackathonSpeakers />} />
+        <Route path="/hackathon/partners" element={<HackathonPartners />} />
+        <Route path="/hackathon/sponsors" element={<HackathonPartners />} />
+        <Route path="/hackathon/team" element={<HackathonTeam />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>

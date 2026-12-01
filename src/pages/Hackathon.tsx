@@ -21,6 +21,7 @@ import Blocks from '../components/hackathon/Blocks';
 import { Cloud, Plane, Stars } from '../components/hackathon/Sky';
 import { useMinWidth, useScrollProgress } from '../components/cinema/useScrollProgress';
 import { EventBar, PREVIEW } from './hackathon/Layout';
+import { imageOf, partners, visible } from './hackathon/people';
 
 /**
  * Beyond the Prompt 2027: the Fund'ex hackathon page.
@@ -667,13 +668,28 @@ export default function Hackathon() {
               ))}
             </div>
           </div>
-          <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="flex h-24 items-center justify-center rounded-2xl border-2 border-dashed border-slate-950/40 font-mono text-xs uppercase tracking-[0.2em] text-slate-950/60">
-                Your logo here
-              </div>
+          <p className="mt-14 font-mono text-xs font-bold uppercase tracking-[0.25em] text-slate-950">Official partners</p>
+          <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {visible(partners).map((p) => (
+              <Link
+                key={p.slug}
+                to={`/hackathon/partners#${p.slug}`}
+                className="flex h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-slate-950 bg-[#03121a] px-5 transition-transform hover:-translate-y-1"
+              >
+                {imageOf(p) ? <img src={imageOf(p)} alt={p.alt} className="max-h-9 max-w-full object-contain" /> : <span className="font-display text-lg font-black text-white">{p.name}</span>}
+                <span className="font-mono text-[10px] uppercase tracking-wider text-teal-300">{p.title}</span>
+              </Link>
             ))}
+            <a
+              href={`mailto:nahid@fundexglobal.vc?subject=${encodeURIComponent('Beyond the Prompt 2027 sponsorship prospectus')}`}
+              className="flex h-24 items-center justify-center rounded-2xl border-2 border-dashed border-slate-950/50 px-4 text-center font-mono text-xs uppercase tracking-[0.2em] text-slate-950/70 hover:border-slate-950"
+            >
+              Your logo here: become a sponsor
+            </a>
           </div>
+          <Link to="/hackathon/partners" className="mt-6 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-slate-950 underline underline-offset-4">
+            All partners, clubs and ambassadors <ArrowRight size={14} />
+          </Link>
         </div>
       </section>
 
