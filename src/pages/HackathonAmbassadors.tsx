@@ -35,11 +35,7 @@ export default function HackathonAmbassadors() {
 
   return (
     <div className="pt-16 sm:pt-20">
-      <Meta
-        title="Campus Ambassadors | Beyond the Prompt 2027"
-        description="Bring your campus into a global community of AI builders. Become a Campus Ambassador for Beyond the Prompt 2027, the free AI & automation conference and 48-hour hackathon."
-        path="/hackathon/ambassadors"
-      />
+      <Meta path="/hackathon/ambassadors" />
       <EventBar />
       <PageHero
         crumb="Campus Ambassadors"

@@ -1,13 +1,10 @@
-import { Helmet } from 'react-helmet-async';
+import Seo from '../seo/Seo';
 import { Link } from 'react-router-dom';
 
 function NotFound() {
   return (
     <div className="pt-20">
-      <Helmet>
-        <title>Page Not Found | Fundex Global</title>
-        <meta name="robots" content="noindex" />
-      </Helmet>
+      <Seo path="/404" />
       <section className="relative min-h-[60vh] flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950">
         <div className="text-center">
           <p className="text-teal-300 tracking-widest text-sm mb-4">404</p>

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { Navigate, Routes, Route, useLocation } from 'react-router-dom';
 
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -47,7 +47,7 @@ function AnimatedRoutes() {
         <Route path="/hackathon/privacy" element={<HackathonPrivacy />} />
         <Route path="/hackathon/speakers" element={<HackathonSpeakers />} />
         <Route path="/hackathon/partners" element={<HackathonPartners />} />
-        <Route path="/hackathon/sponsors" element={<HackathonPartners />} />
+        <Route path="/hackathon/sponsors" element={<Navigate to="/hackathon/partners" replace />} />
         <Route path="/hackathon/team" element={<HackathonTeam />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
@@ -56,9 +56,10 @@ function AnimatedRoutes() {
   );
 }
 
+/** The app without a router: main.tsx wraps it in BrowserRouter, entry-server.tsx in StaticRouter (prerendering). */
 function App() {
   return (
-    <BrowserRouter>
+    <>
       <SmoothScroll />
       <ScrollProgress />
 
@@ -71,7 +72,7 @@ function App() {
 
         <Footer />
       </div>
-    </BrowserRouter>
+    </>
   );
 }
 

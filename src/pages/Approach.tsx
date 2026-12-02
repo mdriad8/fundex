@@ -1,5 +1,5 @@
 import { Eye, Zap, Layers, Target, Users2, LineChart } from 'lucide-react';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../seo/Seo';
 import HeroCanvas from '../components/fx/HeroCanvas';
 import Reveal from '../components/fx/Reveal';
 import Spotlight from '../components/fx/Spotlight';
@@ -74,11 +74,7 @@ function Approach() {
 
   return (
     <div className="pt-20">
-      <Helmet>
-        <title>Our Approach | How We Work With Founders | Fundex Global</title>
-        <meta name="description" content="How Fundex Global works with founders: vision, velocity and scalability, and a clear process from discovery to strategy to hands-on partnership." />
-        <link rel="canonical" href="https://www.fundexglobal.vc/approach" />
-      </Helmet>
+      <Seo path="/approach" />
 
       {/* Hero */}
       <section className="relative min-h-[50vh] flex items-center py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 overflow-hidden">

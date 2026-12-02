@@ -27,11 +27,7 @@ export default function HackathonPartners() {
 
   return (
     <div className="pt-16 sm:pt-20">
-      <Meta
-        title="Sponsors & Partners | Beyond the Prompt 2027"
-        description="The partners, clubs and Campus Ambassadors powering Beyond the Prompt 2027, the free AI & automation conference and 48-hour hackathon."
-        path={PATH}
-      />
+      <Meta path={PATH} />
       <EventBar />
       <PageHero
         crumb="Sponsors & Partners"

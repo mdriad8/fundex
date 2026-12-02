@@ -67,7 +67,8 @@ function Footer() {
         </div>
 
         <div className="pt-8 border-t border-slate-800/80 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-slate-400 text-sm">
+          {/* The year is prerendered at build time and may differ on the visitor's clock, so allow the mismatch. */}
+          <p className="text-slate-400 text-sm" suppressHydrationWarning>
             © {currentYear} Fundex Global Pty Ltd · ABN 49 694 783 205. All rights reserved.
           </p>
           <div className="flex space-x-6">

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -22,6 +21,8 @@ import { Cloud, Plane, Stars } from '../components/hackathon/Sky';
 import { useMinWidth, useScrollProgress } from '../components/cinema/useScrollProgress';
 import { EventBar, PREVIEW } from './hackathon/Layout';
 import { imageOf, partners, visible } from './hackathon/people';
+import { END, REG_CLOSE, REG_OPEN, START } from './hackathon/dates';
+import Seo from '../seo/Seo';
 
 /**
  * Beyond the Prompt 2027: the Fund'ex hackathon page.
@@ -30,9 +31,6 @@ import { imageOf, partners, visible } from './hackathon/people';
  * Before launch: set PREVIEW = false and REG_URL to the registration form, then add the sitemap entries.
  */
 const REG_URL = '/hackathon/register';
-
-const START = '2027-01-23T00:00:00Z';
-const END = '2027-01-25T00:00:00Z';
 
 const fade = (ms: number) => ({ '--fade-delay': `${ms}ms` }) as CSSProperties;
 
@@ -78,10 +76,10 @@ const milestones = [
 ];
 
 const schedule: { when: string; what: string; utc?: string; key?: boolean }[] = [
-  { when: 'Mon 30 Nov 22:00', what: 'Registration and team matching open', utc: '2026-11-30T22:00:00Z' },
+  { when: 'Mon 30 Nov 22:00', what: 'Registration and team matching open', utc: REG_OPEN },
   { when: '4 · 11 · 18 Jan', what: 'Team-matching rounds' },
   { when: 'Sun 17 Jan 23:59', what: 'Team-matching requests close', utc: '2027-01-17T23:59:00Z' },
-  { when: 'Wed 20 Jan 12:00', what: 'Registration closes and teams are locked', utc: '2027-01-20T12:00:00Z' },
+  { when: 'Wed 20 Jan 12:00', what: 'Registration closes and teams are locked', utc: REG_CLOSE },
   { when: 'Sat 23 Jan 00:00', what: 'Start. The recorded opening briefing is released.', utc: START, key: true },
   { when: 'Sat 23 Jan 01:00', what: 'Optional live Q&A #1', utc: '2027-01-23T01:00:00Z' },
   { when: 'Sat 23 Jan 09:00', what: 'Optional live Q&A #2', utc: '2027-01-23T09:00:00Z' },
@@ -118,7 +116,7 @@ const involve = [
   { n: '02', title: 'Club Partners', text: 'Student clubs and societies that share the event with members.', to: '/hackathon/apply/club' },
   { n: '03', title: 'Community Partners', text: 'Developer groups, AI communities and meetups.', to: '/hackathon/apply/community' },
   { n: '04', title: 'University Partners', text: 'A venue, official promotion, a representative or speakers.', to: '/hackathon/apply/university' },
-  { n: '05', title: 'Speakers', text: 'Online on Sat 23 Jan or in person in Melbourne on Sun 24 Jan.', to: '/hackathon/apply/speaker' },
+  { n: '05', title: 'Speakers', text: 'Online on Sat 23 Jan, or at the proposed Melbourne afternoon on Sun 24 Jan.', to: '/hackathon/apply/speaker' },
 ];
 
 const rules = [
@@ -231,12 +229,7 @@ export default function Hackathon() {
 
   return (
     <div className="pt-20">
-      <Helmet>
-        <title>Beyond the Prompt 2027 | Fund'ex AI & Automation Hackathon</title>
-        <meta name="description" content="Beyond the Prompt: a free, online, 48-hour AI and automation hackathon by Fundex Global. Open to everyone 18+. 23–25 January 2027 (UTC)." />
-        <link rel="canonical" href="https://www.fundexglobal.vc/hackathon" />
-        {PREVIEW && <meta name="robots" content="noindex, nofollow" />}
-      </Helmet>
+      <Seo path="/hackathon" noindex={PREVIEW} />
 
       {PREVIEW && (
         <div className="relative z-20 -mt-20 pt-16 sm:pt-20 md:pt-[5.75rem] bg-teal-400/10 border-b border-teal-300/20">

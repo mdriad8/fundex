@@ -1,17 +1,10 @@
-import { Helmet } from 'react-helmet-async';
+import Seo from '../seo/Seo';
 import { Link } from 'react-router-dom';
 
 function Privacy() {
   return (
     <div className="pt-20">
-      <Helmet>
-        <title>Privacy Policy | Fundex Global</title>
-        <meta
-          name="description"
-          content="How Fundex Global Pty Ltd collects, uses and protects personal information submitted through this website."
-        />
-        <link rel="canonical" href="https://www.fundexglobal.vc/privacy" />
-      </Helmet>
+      <Seo path="/privacy" />
 
       <section className="relative py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px]" />

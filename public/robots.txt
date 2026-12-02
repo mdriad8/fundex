@@ -1,4 +1,46 @@
+# fundexglobal.vc robots.txt
+# Everything public is crawlable; /api/ (form handlers) is not.
+# AI crawlers are listed by name so each one can be switched off on its own.
+# Search/answer crawlers (cite and link to pages): OAI-SearchBot, PerplexityBot, Claude-SearchBot.
+# Training crawlers (model training, no search links): GPTBot, Google-Extended, ClaudeBot, Applebot-Extended, CCBot.
+# Training crawlers are ALLOWED, as before this file was split by crawler (Nahid to confirm). To opt out, change
+# "Allow: /" to "Disallow: /" in that crawler's group only. Search inclusion is unaffected.
+
 User-agent: *
+Allow: /
+Disallow: /api/
+
+# --- AI search and answer engines (keep allowed: this is how ChatGPT search, Perplexity and Claude cite the site)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+# --- AI model training crawlers (owner decision; see header)
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: CCBot
 Allow: /
 Disallow: /api/
 

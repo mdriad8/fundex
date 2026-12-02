@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../../seo/Seo';
 import { Link, NavLink } from 'react-router-dom';
 import { Stars } from '../../components/hackathon/Sky';
 
@@ -85,7 +85,8 @@ export function PageHero({ crumb, eyebrow, title, intro, children }: HeroProps) 
       <div className="absolute inset-0 bg-[linear-gradient(rgba(45,212,191,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(45,212,191,0.06)_1px,transparent_1px)] bg-[size:54px_54px] [mask-image:radial-gradient(ellipse_70%_60%_at_70%_40%,#000_30%,transparent_80%)]" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl">
         <nav aria-label="Breadcrumb" className="font-mono text-xs text-slate-400">
-          <Link to="/hackathon" className="hover:text-teal-200">Beyond the Prompt</Link> <span className="text-slate-600">/</span>{' '}
+          <Link to="/" className="hover:text-teal-200">Fund’ex</Link> <span className="text-slate-600">/</span>{' '}
+          <Link to="/hackathon" className="hover:text-teal-200">Beyond the Prompt 2027</Link> <span className="text-slate-600">/</span>{' '}
           <span className="text-slate-200" aria-current="page">{crumb}</span>
         </nav>
         <p className="mt-10 font-mono text-xs uppercase tracking-[0.3em] text-teal-300">{eyebrow}</p>
@@ -97,18 +98,13 @@ export function PageHero({ crumb, eyebrow, title, intro, children }: HeroProps) 
   );
 }
 
-export function Meta({ title, description, path }: { title: string; description: string; path: string }) {
-  return (
-    <Helmet>
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      <link rel="canonical" href={`https://www.fundexglobal.vc${path}`} />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:url" content={`https://www.fundexglobal.vc${path}`} />
-      {PREVIEW && <meta name="robots" content="noindex, nofollow" />}
-    </Helmet>
-  );
+/**
+ * Page metadata for hackathon pages. Titles, descriptions, breadcrumbs and structured data live in
+ * src/seo/routes.ts (one place for the whole site, also used for the sitemap and prerendering).
+ * `title` and `description` are only a fallback for a path that is not registered there.
+ */
+export function Meta({ title, description, path }: { title?: string; description?: string; path: string }) {
+  return <Seo path={path} title={title} description={description} noindex={PREVIEW} />;
 }
 
 /** HI Cyber Con-style status badge: Open / By conversation / etc. */

@@ -134,7 +134,7 @@ const sections: LegalSection[] = [
 export default function HackathonPrivacy() {
   return (
     <div className="pt-16 sm:pt-20">
-      <Meta title="Privacy Notice | Beyond the Prompt 2027" description="How Fund’ex collects, uses and protects participant information for Beyond the Prompt 2027." path="/hackathon/privacy" />
+      <Meta path="/hackathon/privacy" />
       <EventBar />
       <PageHero crumb="Privacy Notice" eyebrow={`Privacy · ${VERSION}`} title="Privacy Notice" intro={<p>What we collect when you register for Beyond the Prompt 2027, why, and who can see it.</p>} />
       <LegalDoc

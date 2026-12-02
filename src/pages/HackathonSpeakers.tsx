@@ -20,11 +20,7 @@ export default function HackathonSpeakers() {
 
   return (
     <div className="pt-16 sm:pt-20">
-      <Meta
-        title="Speakers & Judges | Beyond the Prompt 2027"
-        description="The speakers and judges of Beyond the Prompt 2027: practical AI and automation talks on Sat 23 Jan, and an independent two-stage judging panel."
-        path={PATH}
-      />
+      <Meta path={PATH} />
       <EventBar />
       <PageHero
         crumb="Speakers & Judges"
@@ -32,8 +28,8 @@ export default function HackathonSpeakers() {
         title={<>People behind the build.</>}
         intro={
           <p>
-            Practical, beginner-friendly talks from people who ship AI and automation for real users, on Saturday 23 January (online) and Sunday 24 January
-            (Melbourne). Projects are scored by an independent two-stage panel.
+            Practical, beginner-friendly talks from people who ship AI and automation for real users, at the online conference on Saturday 23 January, and at a proposed
+            Melbourne afternoon on Sunday 24 January (to be confirmed). Projects are scored by an independent two-stage panel.
           </p>
         }
       />
@@ -49,7 +45,7 @@ export default function HackathonSpeakers() {
               <p className="mt-2 text-slate-600">Short talks and demos streamed worldwide before the build starts, with live Q&amp;A. Sessions are recorded for builders who can&rsquo;t join live.</p>
             </div>
             <div className="rounded-3xl border-2 border-slate-900 bg-white p-6 shadow-[5px_5px_0_#020617]">
-              <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-teal-800">Sun 24 Jan · Melbourne · details updated by Fri 18 Dec</p>
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-teal-800">Sun 24 Jan · Melbourne · proposed · details by Fri 18 Dec</p>
               <h3 className="mt-2 font-display text-2xl font-black text-slate-900">The in-person afternoon</h3>
               <p className="mt-2 text-slate-600">A planned panel and meet-up for builders in Melbourne, halfway through the hackathon. Free with registration; places will be limited. Attending is optional and not needed to take part or to win a prize.{' '}
                 <Link to="/hackathon/rules" className="font-semibold text-teal-800 underline underline-offset-4">
