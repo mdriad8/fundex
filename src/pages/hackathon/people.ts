@@ -107,12 +107,16 @@ export const partners: Partner[] = [
     name: 'Perfect Corp',
     title: 'Supporting Partner (YouCam API)',
     kind: 'in-kind',
-    does: 'AI beauty, skin and image APIs.',
-    gives: 'YouCam API units for every participant.',
-    access: 'Details shared with registered builders.',
+    does: 'AI skin analysis, virtual makeup and image APIs that let your app see.',
+    gives: '500 free YouCam API units for every participant.',
+    access: 'Redemption details are shared with registered builders before the start.',
+    graphic: '/hackathon/announce/perfect-corp.jpg',
+    image: '/hackathon/partners/perfect-corp.svg',
+    alt: 'Perfect Corp logo',
+    link: 'https://www.perfectcorp.com/business/api',
     tile: 'light',
-    // Agreed 23 Nov, but no logo or listing OK yet. Add the date once Tony sends the logo and approves the listing.
-    consent: { source: 'Tony, Perfect Corp, 23 Nov: logo and listing OK pending', image: false },
+    // Agreed with Tony 23 Nov (cross-promotion part of the deal); Nahid approved publishing 2 Dec. Logo from perfectcorp.com.
+    consent: { date: '2026-12-02', source: 'Tony, Perfect Corp, 23 Nov; Nahid approved listing 2 Dec', image: true },
   },
 ];
 
