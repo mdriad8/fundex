@@ -7,9 +7,10 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const dist = resolve(import.meta.dirname, '..', 'dist');
-const config = JSON.parse(await readFile(resolve(import.meta.dirname, '..', 'vercel.json'), 'utf8'));
+const dist = resolve(fileURLToPath(new URL('.', import.meta.url)), '..', 'dist');
+const config = JSON.parse(await readFile(resolve(fileURLToPath(new URL('.', import.meta.url)), '..', 'vercel.json'), 'utf8'));
 const port = Number(process.argv[2] ?? 4321);
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2' };
 
