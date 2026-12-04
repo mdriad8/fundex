@@ -1,5 +1,5 @@
 import { ArrowRight, TrendingUp, Users, ShieldCheck, Compass, Target, Rocket, LineChart } from 'lucide-react';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../seo/Seo';
 import { Link } from 'react-router-dom';
 import HeroCanvas from '../components/fx/HeroCanvas';
 import Reveal from '../components/fx/Reveal';
@@ -86,11 +86,7 @@ const highlights = [
 function Home() {
   return (
     <div className="pt-20">
-      <Helmet>
-        <title>Fund'ex | Strategy & Execution Partner for Founders | Fundex Global</title>
-        <meta name="description" content="Fundex Global is a Melbourne-based strategy and execution partner helping founders and growing businesses with strategy, business planning, growth and partnerships." />
-        <link rel="canonical" href="https://www.fundexglobal.vc/" />
-      </Helmet>
+      <Seo path="/" />
 
       {/* 1 · Opening scene */}
       <CinemaHero />

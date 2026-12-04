@@ -1,0 +1,26 @@
+# Fundex Global (Fund'ex)
+
+> Fundex Global Pty Ltd (Fund'ex, ABN 49 694 783 205) is a Melbourne, Australia strategy and execution partner for founders and growing businesses: strategic advisory, business planning and pitch readiness, and commercial partnerships. Fund'ex does not provide financial product advice, make investment recommendations, or arrange or deal in investments. Fund'ex also organises Beyond the Prompt, a free online AI & automation conference and hackathon.
+
+This file is an experimental plain-text summary for AI assistants. The web pages linked below are the source of truth.
+
+## Company
+
+- [Home](https://www.fundexglobal.vc/): what Fund'ex does and who it works with
+- [Services](https://www.fundexglobal.vc/services): strategic advisory; business planning and pitch materials; partnerships and growth
+- [Approach](https://www.fundexglobal.vc/approach): how engagements run
+- [About](https://www.fundexglobal.vc/about): the company, founded in 2026 in Melbourne
+- [Contact](https://www.fundexglobal.vc/contact): enquiry form; email info@fundexglobal.vc
+
+## Beyond the Prompt 2027
+
+- [Event overview](https://www.fundexglobal.vc/hackathon): free and online. Conference on Sat 23 Jan 2027; 48-hour hackathon from Sat 23 Jan 00:00 UTC (11:00 AEDT) to Mon 25 Jan 00:00 UTC. Open to anyone 18+ worldwide, teams of 1–4, code or no-code. Each build must work for one real user.
+- [Register](https://www.fundexglobal.vc/hackathon/register): free; registration closes Wed 20 Jan 2027, 12:00 UTC
+- [Official Rules](https://www.fundexglobal.vc/hackathon/rules): eligibility, judging criteria, prize terms, Code of Conduct. Cash prizes need at least one team member living in Australia; others can enter as Showcase entries.
+- [Speakers & Judges](https://www.fundexglobal.vc/hackathon/speakers): confirmed speakers and judges are listed only after they agree in writing
+- [Sponsors & Partners](https://www.fundexglobal.vc/hackathon/partners): confirmed partners only
+- [Get involved](https://www.fundexglobal.vc/hackathon/contribute): sponsor, speak, Campus Ambassador, club, community or university partner
+- [Privacy Notice](https://www.fundexglobal.vc/hackathon/privacy)
+
+Key dates: registration open now; team-matching rounds 4, 11 and 18 Jan; judging 25–27 Jan; results 28 Jan 2027.
+An in-person Melbourne afternoon on Sun 24 Jan is proposed but NOT confirmed; check the event page.

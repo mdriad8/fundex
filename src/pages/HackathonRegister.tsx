@@ -39,7 +39,7 @@ export default function HackathonRegister() {
   const def = forms.registration;
   return (
     <div className="pt-16 sm:pt-20">
-      <Meta title="Register | Beyond the Prompt 2027" description="Register free for Beyond the Prompt 2027, a 48-hour online AI & automation hackathon by Fund’ex, 23–25 January 2027. Open to everyone 18+." path="/hackathon/register" />
+      <Meta path="/hackathon/register" />
       <EventBar />
       <PageHero crumb="Register" eyebrow="Registration is open" title="Register free" intro={<p>{def.short} Beginners, designers and no-code builders welcome.</p>}>
         <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-teal-300/30 bg-teal-300/20 sm:grid-cols-4">

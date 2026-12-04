@@ -239,7 +239,7 @@ const sections: LegalSection[] = [
 export default function HackathonRules() {
   return (
     <div className="pt-16 sm:pt-20">
-      <Meta title="Official Rules | Beyond the Prompt 2027" description="Official Rules, prize terms and Code of Conduct for Beyond the Prompt 2027, a free online 48-hour AI & automation hackathon by Fund’ex." path="/hackathon/rules" />
+      <Meta path="/hackathon/rules" />
       <EventBar />
       <PageHero crumb="Official Rules" eyebrow={`Rules · ${RULES_VERSION}`} title="Official Rules" intro={<p>Eligibility, judging, prizes, ownership and the Code of Conduct for Beyond the Prompt 2027.</p>} />
       <LegalDoc

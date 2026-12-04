@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useSyncExternalStore, type RefObject } from 'react';
 
 export type ProgressMode =
   /** 0 when the section's top hits the viewport top, 1 when its bottom hits the viewport bottom (for sticky/pinned sections). */
@@ -60,28 +60,28 @@ export function useScrollProgress<T extends HTMLElement>(
   }, [ref, mode, enabled]);
 }
 
+/**
+ * Subscribe to a media query. During prerendering and hydration it reports false (the server can't know the screen),
+ * then updates on the client, so the prerendered HTML and the first client render always match.
+ */
+function useMediaQuery(query: string) {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(query);
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
+
 /** True when the visitor asked for reduced motion. */
 export function useReducedMotion() {
-  const [reduced, setReduced] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const on = () => setReduced(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-  return reduced;
+  return useMediaQuery('(prefers-reduced-motion: reduce)');
 }
 
 /** True at or above a min-width breakpoint (e.g. 1024 for desktop-only pinned scenes). */
 export function useMinWidth(px: number) {
-  const [ok, setOk] = useState(() => typeof window !== 'undefined' && window.matchMedia(`(min-width: ${px}px)`).matches);
-  useEffect(() => {
-    const mq = window.matchMedia(`(min-width: ${px}px)`);
-    const on = () => setOk(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, [px]);
-  return ok;
+  return useMediaQuery(`(min-width: ${px}px)`);
 }

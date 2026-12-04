@@ -13,7 +13,7 @@ export default function HackathonApply() {
 
   return (
     <div className="pt-16 sm:pt-20">
-      <Meta title={`Apply: ${def.title} | Beyond the Prompt 2027`} description={`${def.short} Apply to take part in Beyond the Prompt 2027, a free AI & automation conference and 48-hour hackathon.`} path={`/hackathon/apply/${def.kind}`} />
+      <Meta path={`/hackathon/apply/${def.kind}`} />
       <EventBar />
       <PageHero crumb={def.title} eyebrow={`Get involved · ${def.title}`} title={def.title} intro={<p>{def.short}</p>} />
       <section className="hk-paper px-5 py-16 sm:px-8 sm:py-24" aria-labelledby="form-title">

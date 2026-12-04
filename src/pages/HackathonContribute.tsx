@@ -72,7 +72,7 @@ const routes: Route[] = [
     icon: Mic,
     title: 'Speaker',
     who: 'Practitioners, researchers and builders with something practical to teach.',
-    give: ['A talk, workshop or panel spot: online on Sat 23 Jan or in person in Melbourne on Sun 24 Jan'],
+    give: ['A talk, workshop or panel spot: online on Sat 23 Jan, or in person at the proposed Melbourne afternoon on Sun 24 Jan'],
     get: ['A speaker announcement', 'Your session streamed and recorded for every participant'],
     status: 'Call open to 8 Jan',
     tone: 'open',
@@ -102,11 +102,7 @@ const steps = [
 export default function HackathonContribute() {
   return (
     <div className="pt-16 sm:pt-20">
-      <Meta
-        title="Get involved | Beyond the Prompt 2027"
-        description="Become a Campus Ambassador, Club, Community or University Partner, speaker or sponsor of Beyond the Prompt 2027, a free AI & automation conference and 48-hour hackathon."
-        path="/hackathon/contribute"
-      />
+      <Meta path="/hackathon/contribute" />
       <EventBar />
       <PageHero
         crumb="Get involved"

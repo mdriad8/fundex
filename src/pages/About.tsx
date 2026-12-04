@@ -1,5 +1,5 @@
 import { MapPin, CalendarCheck, FileCheck2, Users } from 'lucide-react';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../seo/Seo';
 import HeroCanvas from '../components/fx/HeroCanvas';
 import Reveal from '../components/fx/Reveal';
 import Spotlight from '../components/fx/Spotlight';
@@ -55,11 +55,7 @@ function About() {
 
   return (
     <div className="pt-20">
-      <Helmet>
-        <title>About Fund'ex | Founder-led Strategy Partner in Melbourne | Fundex Global</title>
-        <meta name="description" content="About Fundex Global Pty Ltd: a Melbourne-based, founder-led strategy and execution partner for founders and growing businesses, founded in 2026." />
-        <link rel="canonical" href="https://www.fundexglobal.vc/about" />
-      </Helmet>
+      <Seo path="/about" />
 
       {/* Hero */}
       <section className="relative min-h-[50vh] flex items-center py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 overflow-hidden">

@@ -1,5 +1,5 @@
 import { Mail, MapPin, Phone, Send } from 'lucide-react';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../seo/Seo';
 import HeroCanvas from '../components/fx/HeroCanvas';
 import Reveal from '../components/fx/Reveal';
 import Spotlight from '../components/fx/Spotlight';
@@ -86,11 +86,7 @@ function Contact() {
 
   return (
     <div className="pt-20">
-      <Helmet>
-        <title>Contact Fund'ex | Start a Conversation | Fundex Global</title>
-        <meta name="description" content="Contact Fundex Global in Melbourne about strategic advisory, business planning or partnerships. Send us a message and we will reply by email." />
-        <link rel="canonical" href="https://www.fundexglobal.vc/contact" />
-      </Helmet>
+      <Seo path="/contact" />
 
       {/* Hero */}
       <section className="relative min-h-[50vh] flex items-center py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 overflow-hidden">
