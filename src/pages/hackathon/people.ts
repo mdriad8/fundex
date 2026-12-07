@@ -118,6 +118,22 @@ export const partners: Partner[] = [
     // Agreed with Tony 23 Nov (cross-promotion part of the deal); Nahid approved publishing 2 Dec. Logo from perfectcorp.com.
     consent: { date: '2026-12-02', source: 'Tony, Perfect Corp, 23 Nov; Nahid approved listing 2 Dec', image: true },
   },
+  {
+    slug: 'codecrafters',
+    name: 'CodeCrafters',
+    title: 'In-kind Sponsor (Coding Challenges)',
+    kind: 'in-kind',
+    does: 'Coding challenges where you build real tools from scratch: your own Redis, Git, SQLite and more.',
+    gives: 'CodeCrafters VIP membership for every member of the top three teams: 2 years for first place, 1 year for second and 6 months for third.',
+    access: 'Winning teams are sent their memberships after results are announced on 28 January.',
+    graphic: '/hackathon/announce/codecrafters.jpg',
+    image: '/hackathon/partners/codecrafters.svg',
+    alt: 'CodeCrafters logo',
+    link: 'https://codecrafters.io',
+    tile: 'dark',
+    // Vencyr asked for the logo on the event page linking to codecrafters.io and supplied it (their Drive folder). Nahid approved adding it 7 Dec.
+    consent: { date: '2026-12-05', source: 'Vencyr, CodeCrafters, email 5 Dec (logo on event page requested); Nahid approved listing 7 Dec', image: true },
+  },
 ];
 
 export const clubs: Club[] = [
