@@ -134,6 +134,22 @@ export const partners: Partner[] = [
     // Vencyr asked for the logo on the event page linking to codecrafters.io and supplied it (their Drive folder). Nahid approved adding it 7 Dec.
     consent: { date: '2026-12-05', source: 'Vencyr, CodeCrafters, email 5 Dec (logo on event page requested); Nahid approved listing 7 Dec', image: true },
   },
+  {
+    slug: 'actify-ai',
+    name: 'Actify AI',
+    title: 'In-kind Sponsor (AI Career Agent)',
+    kind: 'in-kind',
+    does: 'An AI career agent that finds matching jobs, tailors your resume and applies for you.',
+    gives: 'Actify Pro, free forever, for the winning team, and 50% off for every participant.',
+    access: 'The participant discount is in the starter kit sent to registered teams. The winning team is sent its access after results are announced on 28 January.',
+    graphic: '/hackathon/announce/actify-ai.jpg',
+    image: '/hackathon/partners/actify-ai.png',
+    alt: 'Actify AI logo',
+    link: 'https://actify-ai.com',
+    tile: 'dark',
+    // Ahmed confirmed the prize and sent the logo for the listing (email 9 Dec), then approved the announcement graphic and caption (10 Dec). Nahid approved adding it 10 Dec.
+    consent: { date: '2026-12-09', source: 'Ahmed, Actify AI, email 9 Dec (prize and logo supplied for listing); graphic approved 10 Dec; Nahid approved listing 10 Dec', image: true },
+  },
 ];
 
 export const clubs: Club[] = [
