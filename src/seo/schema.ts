@@ -125,7 +125,7 @@ function speakerPeople(): Json[] {
 }
 
 function judgePeople(): Json[] {
-  return visible(judges).map((j) => person('/hackathon/speakers', j, { jobTitle: j.role, worksFor: { '@type': 'Organization', name: j.org } }));
+  return visible(judges).map((j) => person('/hackathon/speakers', j, { jobTitle: j.role, ...(j.org ? { worksFor: { '@type': 'Organization', name: j.org } } : {}) }));
 }
 
 function teamPeople(): Json[] {

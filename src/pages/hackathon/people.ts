@@ -67,7 +67,8 @@ export type Speaker = Base & {
   when?: 'Sat 23 Jan · Online' | 'Sun 24 Jan · Melbourne';
 };
 
-export type Judge = Base & { role: string; org: string };
+/** `org` is left out when the judge asked for a credit without their employer. */
+export type Judge = Base & { role: string; org?: string };
 
 export type TeamMember = Base & { role: string; bio?: string; location?: string; owns?: string[] };
 
@@ -150,6 +151,36 @@ export const partners: Partner[] = [
     // Ahmed confirmed the prize and sent the logo for the listing (email 9 Dec), then approved the announcement graphic and caption (10 Dec). Nahid approved adding it 10 Dec.
     consent: { date: '2026-12-09', source: 'Ahmed, Actify AI, email 9 Dec (prize and logo supplied for listing); graphic approved 10 Dec; Nahid approved listing 10 Dec', image: true },
   },
+  {
+    slug: 'agentboxd',
+    name: 'Agentboxd',
+    title: 'In-kind Sponsor (Agent Inboxes)',
+    kind: 'in-kind',
+    does: 'Gives an AI agent its own email inbox, so it can answer support requests, chase invoices or book appointments.',
+    gives: '30 days of the Builder plan, free, for every participant. The best agent with its own inbox wins 6 months of the Team plan.',
+    access: 'Access details are in the starter kit sent to registered teams. The Agentboxd team is on hand by email and Discord over the build weekend.',
+    graphic: '/hackathon/announce/agentboxd.jpg',
+    alt: 'Agentboxd logo',
+    link: 'https://agentboxd.com',
+    tile: 'dark',
+    // Frederic asked to be named In-kind Sponsor on the event page and in the starter kit (email 4 Dec). Welcome post live 5 Dec. Logo file not yet in the repo, so the tile shows the name.
+    consent: { date: '2026-12-04', source: 'Frederic, Agentboxd, email 4 Dec (asked to be named In-kind Sponsor on the event page); Nahid approved listing 10 Dec', image: true },
+  },
+  {
+    slug: 'sukha',
+    name: 'Sukha',
+    title: 'In-kind Sponsor (Focus App)',
+    kind: 'in-kind',
+    does: 'The flow-state app for focused work.',
+    gives: 'A free 3-day Sukha trial for every participant, which covers the whole build, and lifetime memberships for every member of the winning team.',
+    access: 'The trial is in the starter kit sent to registered teams. The winning team is sent its memberships after results are announced on 28 January.',
+    graphic: '/hackathon/announce/sukha.jpg',
+    alt: 'Sukha logo',
+    link: 'https://www.thesukha.co',
+    tile: 'dark',
+    // Steven Puri offered the trial and memberships (email 4 Dec); our reply the same day said Sukha would be listed here as an In-kind Sponsor. Welcome post live 5 Dec. Logo requested, not yet received, so the tile shows the name.
+    consent: { date: '2026-12-04', source: 'Steven Puri, Sukha, email 4 Dec (in-kind offer; event-page listing confirmed to him 4 and 5 Dec); Nahid approved listing 10 Dec', image: true },
+  },
 ];
 
 export const clubs: Club[] = [
@@ -181,13 +212,120 @@ export const ambassadors: Ambassador[] = [
     // Form BTP-AMB-H5K2FX: public listing YES; photo only after she approves the wording and sends one.
     consent: { date: '2026-12-01', source: 'Form BTP-AMB-H5K2FX (public listing: yes)', image: false },
   },
+  {
+    slug: 'istiak-ahmmed-bishal',
+    name: 'Istiak Ahmmed Bishal',
+    institution: 'BRAC University',
+    country: 'Bangladesh',
+    image: '/hackathon/people/istiak-ahmmed-bishal.jpg',
+    alt: 'Istiak Ahmmed Bishal',
+    // Applied by Instagram DM 1 Dec and sent his photos and bio for the public ambassador post, which went out 4 Dec.
+    consent: { date: '2026-12-01', source: 'Instagram DM 1 Dec (photos and bio sent for the public ambassador post, live 4 Dec)', image: true },
+  },
+  {
+    slug: 'diego-alfonso-tejera',
+    name: 'Diego Alfonso Tejera',
+    institution: 'Cornell University',
+    country: 'USA',
+    image: '/hackathon/people/diego-alfonso-tejera.jpg',
+    alt: 'Diego Alfonso Tejera',
+    link: 'https://www.linkedin.com/in/diegoalfonsotejera',
+    // Form: public listing yes, photo after approving the wording. Email 10 Dec: headshot attached, wording approved, LinkedIn given for tagging.
+    consent: { date: '2026-12-10', source: 'Ambassador form (public listing: yes); email 10 Dec (headshot sent, wording approved)', image: true },
+  },
+  {
+    slug: 'abderrahmane-meiloud',
+    name: 'Abderrahmane Meiloud',
+    institution: 'SupNum',
+    country: 'Mauritania',
+    // Form: public listing yes; photo only after he approves the wording and sends one.
+    consent: { date: '2026-12-09', source: 'Ambassador form (public listing: yes); accepted the role by email 10 Dec', image: false },
+  },
+  {
+    slug: 'shahadot-hossain',
+    name: 'Shahadot Hossain',
+    institution: 'Green University of Bangladesh',
+    country: 'Bangladesh',
+    // Form: public listing yes, photo yes. No photo received yet.
+    consent: { date: '2026-12-02', source: 'Ambassador form (public listing: yes, photo: yes); no photo received yet', image: false },
+  },
 ];
 
 /** Confirmed speakers only. Manasa (applied) and Scott (meeting 3 Dec) go here once confirmed with bio + photo. */
 export const speakers: Speaker[] = [];
 
 /** Judges panel: announced by mid-December, as promised to applicants. */
-export const judges: Judge[] = [];
+export const judges: Judge[] = [
+  {
+    slug: 'preet-chokshi',
+    name: 'Preet Chokshi',
+    // Credit as agreed with him by email 1 Dec (replaces the 23 Nov wording).
+    role: 'CTO, Vedix and Founding Engineer, Ownexa',
+    image: '/hackathon/people/preet-chokshi.jpg',
+    alt: 'Preet Chokshi',
+    consent: { date: '2026-11-23', source: 'Email 23 Nov (credit and headshot sent); credit updated by email 1 Dec; announced publicly', image: true },
+  },
+  {
+    slug: 'aishwarya-jagadish',
+    name: 'Aishwarya Jagadish',
+    role: 'Software Engineer',
+    org: 'Keck School of Medicine of USC',
+    image: '/hackathon/people/aishwarya-jagadish.jpg',
+    alt: 'Aishwarya Jagadish',
+    consent: { date: '2026-11-30', source: 'Email (title, headshot and bio sent for the announcement); announced publicly', image: true },
+  },
+  {
+    slug: 'roja-malligarjunan',
+    name: 'Roja Malligarjunan',
+    role: 'BIM Client Information Manager',
+    org: 'Amazon Web Services (AWS)',
+    // Announced publicly 2 Dec with this credit; she replied 3 Dec that she would reshare. Her own headshot is still to come, so no photo here yet.
+    consent: { date: '2026-12-03', source: 'Email 3 Dec (will reshare the announcement; judging in a personal capacity; headshot to follow)', image: false },
+  },
+  {
+    slug: 'aakash-shah',
+    name: 'Aakash Shah',
+    role: 'Senior AI Engineer, Cloud R&D',
+    org: 'Medtronic MiniMed',
+    // Announced publicly 2 Dec with this credit. He has not sent a headshot himself, so no photo here yet.
+    consent: { date: '2026-12-02', source: 'Confirmed as judge by email; announced publicly 2 Dec with this credit', image: false },
+  },
+  {
+    slug: 'kavya-tolety',
+    name: 'Kavya Tolety',
+    // Her bio leaves out her employer and our question about naming it is unanswered, so no organisation here.
+    role: 'Software Engineer',
+    // Her own headshot (emailed 6 Dec) is not in the repo yet, so no photo here yet.
+    consent: { date: '2026-12-06', source: 'Email 6 Dec (bio and headshot sent, will reshare the announcement)', image: false },
+  },
+  {
+    slug: 'puneet-arora',
+    name: 'Puneet Arora',
+    role: 'Cofounder & CEO',
+    org: 'EkLine',
+    image: '/hackathon/people/puneet-arora.jpg',
+    alt: 'Puneet Arora',
+    consent: { date: '2026-12-03', source: 'Email 3 Dec (credit line and headshot sent)', image: true },
+  },
+  {
+    slug: 'navneet-magotra',
+    name: 'Navneet Magotra',
+    role: 'Senior Manager, AI Ecosystems Product',
+    org: 'Lenovo',
+    image: '/hackathon/people/navneet-magotra.jpg',
+    alt: 'Navneet Magotra',
+    consent: { date: '2026-12-03', source: 'Email 3 Dec (credit line and headshot sent)', image: true },
+  },
+  {
+    slug: 'sai-santhosh-polagani',
+    name: 'Sai Santhosh Polagani',
+    // He asked for this credit with no employer named.
+    role: 'Independent AI Researcher',
+    image: '/hackathon/people/sai-santhosh-polagani.jpg',
+    alt: 'Sai Santhosh Polagani',
+    consent: { date: '2026-12-05', source: 'Email 5 Dec (credit approved: "Independent AI Researcher looks fine"; headshot sent)', image: true },
+  },
+];
 
 export const team: TeamMember[] = [
   {
