@@ -151,7 +151,7 @@ export default function HackathonSpeakers() {
                     <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-teal-800">Judge</p>
                     <h3 className="font-display text-lg font-black text-slate-900">{j.name}</h3>
                     <p className="text-sm text-slate-600">
-                      {j.role} · {j.org}
+                      {j.org ? `${j.role} · ${j.org}` : j.role}
                     </p>
                     <div className="mt-3">
                       <ShareKit path={PATH} slug={j.slug} name={j.name} post="I'm on the judging panel for Beyond the Prompt 2027, a free AI & automation conference and 48-hour hackathon, 23–25 January 2027. #BeyondThePrompt" />
@@ -163,6 +163,11 @@ export default function HackathonSpeakers() {
           ) : (
             <p className="mt-10 flex items-center gap-3 font-mono text-sm uppercase tracking-[0.2em] text-teal-200">
               <Mic size={16} aria-hidden="true" /> Judging panel announced by Fri 18 December
+            </p>
+          )}
+          {panel.length > 0 && (
+            <p className="mt-6 max-w-3xl text-sm text-slate-300">
+              Judges take part in a personal capacity. Their employers are not sponsors of the event, and no judge scores a team they have a connection to.
             </p>
           )}
           <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
