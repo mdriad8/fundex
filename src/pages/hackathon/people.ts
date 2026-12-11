@@ -197,6 +197,20 @@ export const clubs: Club[] = [
     tile: 'dark',
     consent: { date: '2026-11-20', source: 'Vidar Lothe (Secretary), email 20 Nov: logos, blurb and handles sent', image: true },
   },
+  {
+    slug: 'ieee-cs-muet',
+    name: 'IEEE Computer Society MUET Student Branch Chapter',
+    institution: 'Mehran University of Engineering and Technology, Jamshoro',
+    country: 'Pakistan',
+    blurb: 'A student-led tech community helping students grow in computing through workshops, competitions and hands-on activities.',
+    image: '/hackathon/partners/ieee-cs-muet.png',
+    alt: 'IEEE Computer Society MUET Student Branch Chapter logo',
+    link: 'https://www.linkedin.com/company/ieee-cs-muet-student-branch',
+    graphic: '/hackathon/announce/ieee-cs-muet.jpg',
+    tile: 'dark',
+    // Email 11 Dec (chapter inbox): logos and description sent, happy to be tagged and to share with members. White logo made from their black-and-white file. Announced 11 Dec; told the same day they'd be added here.
+    consent: { date: '2026-12-11', source: 'IEEE CS MUET chapter email 11 Dec (logos, description and tagging OK); announced 11 Dec', image: true },
+  },
 ];
 
 export const communities: Club[] = [];
@@ -238,8 +252,10 @@ export const ambassadors: Ambassador[] = [
     name: 'Abderrahmane Meiloud',
     institution: 'SupNum',
     country: 'Mauritania',
-    // Form: public listing yes; photo only after he approves the wording and sends one.
-    consent: { date: '2026-12-09', source: 'Ambassador form (public listing: yes); accepted the role by email 10 Dec', image: false },
+    image: '/hackathon/people/abderrahmane-meiloud.jpg',
+    alt: 'Abderrahmane Meiloud',
+    // Form: public listing yes, photo after approving the wording. Email 11 Dec: caption approved and photo sent for the announcement (live 11 Dec).
+    consent: { date: '2026-12-11', source: 'Ambassador form (public listing: yes); email 11 Dec (caption approved, photo sent)', image: true },
   },
   {
     slug: 'shahadot-hossain',
@@ -293,10 +309,11 @@ export const judges: Judge[] = [
   {
     slug: 'kavya-tolety',
     name: 'Kavya Tolety',
-    // Her bio leaves out her employer and our question about naming it is unanswered, so no organisation here.
     role: 'Software Engineer',
+    // She confirmed her employer for the credit (email 11 Dec).
+    org: 'International Cellars',
     // Her own headshot (emailed 6 Dec) is not in the repo yet, so no photo here yet.
-    consent: { date: '2026-12-06', source: 'Email 6 Dec (bio and headshot sent, will reshare the announcement)', image: false },
+    consent: { date: '2026-12-06', source: 'Email 6 Dec (bio and headshot sent, will reshare the announcement); employer confirmed 11 Dec', image: false },
   },
   {
     slug: 'puneet-arora',
@@ -324,6 +341,16 @@ export const judges: Judge[] = [
     image: '/hackathon/people/sai-santhosh-polagani.jpg',
     alt: 'Sai Santhosh Polagani',
     consent: { date: '2026-12-05', source: 'Email 5 Dec (credit approved: "Independent AI Researcher looks fine"; headshot sent)', image: true },
+  },
+  {
+    slug: 'niyaz-amanullah',
+    name: 'Niyaz Amanullah',
+    role: 'Engineering Leader, Consumer Wearables',
+    // He sent the role line and headshot (email 11 Dec). Meta added on Nahid's call (11 Dec), matching the announcement; Niyaz was told the same day we'll remove it if he prefers. Judging in a personal capacity.
+    org: 'Meta',
+    image: '/hackathon/people/niyaz-amanullah.jpg',
+    alt: 'Niyaz Amanullah',
+    consent: { date: '2026-12-11', source: 'Email 11 Dec (credit line and headshot sent); company added 11 Dec with an offer to remove it; announced 11 Dec', image: true },
   },
 ];
 
