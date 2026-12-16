@@ -181,6 +181,37 @@ export const partners: Partner[] = [
     // Steven Puri offered the trial and memberships (email 4 Dec); our reply the same day said Sukha would be listed here as an In-kind Sponsor. Welcome post live 5 Dec. Logo requested, not yet received, so the tile shows the name.
     consent: { date: '2026-12-04', source: 'Steven Puri, Sukha, email 4 Dec (in-kind offer; event-page listing confirmed to him 4 and 5 Dec); Nahid approved listing 10 Dec', image: true },
   },
+  {
+    slug: 'tin-computer',
+    name: 'Tin Computer',
+    title: 'In-kind Sponsor (AI Growth Team)',
+    kind: 'in-kind',
+    does: 'An AI marketing agency for B2B startups that runs growth experiments and shows which ones bring customers.',
+    gives: 'US$300 in Tin credits each for the first 100 participants who claim.',
+    access: 'Claim on Tin’s page for this event, linked in the starter kit sent to registered participants. First 100 claims only.',
+    graphic: '/hackathon/announce/tin-computer.jpg',
+    image: '/hackathon/partners/tin-computer.png',
+    alt: 'Tin Computer logo',
+    link: 'https://tin.computer',
+    tile: 'dark',
+    // Emre Sarbak (co-founder) offered the credits, sent the claim page and logo, and asked for the listing to link to tin.computer (email 16 Dec). Nahid approved the graphic, post and listing 17 Dec.
+    consent: { date: '2026-12-16', source: 'Emre Sarbak, Tin Computer, email 16 Dec (credits, logo, listing linking to tin.computer); Nahid approved listing 17 Dec', image: true },
+  },
+  {
+    slug: 'prelint',
+    name: 'Prelint',
+    title: 'In-kind Sponsor (AI Code Review)',
+    kind: 'in-kind',
+    does: 'Reviews every pull request for the product decisions inside it, so nothing ships that nobody approved.',
+    gives: 'US$250 in Prelint credits for every team, and US$2,000 in credits for the winning team that builds with Prelint.',
+    access: 'How to claim the credits is in the starter kit sent to registered teams. The winning team that used Prelint is sent its credits after results are announced on 28 January.',
+    graphic: '/hackathon/announce/prelint.jpg',
+    alt: 'Prelint',
+    link: 'https://www.prelint.com',
+    tile: 'dark',
+    // Marcin Zielinski confirmed the credits in writing (email 16 Dec). Logo not supplied yet, so the tile shows the name; add image when it arrives. Nahid approved the graphic, post and listing 17 Dec.
+    consent: { date: '2026-12-16', source: 'Marcin Zielinski, Prelint, email 16 Dec (credits confirmed); Nahid approved listing 17 Dec', image: false },
+  },
 ];
 
 export const clubs: Club[] = [
