@@ -104,6 +104,22 @@ export const partners: Partner[] = [
     consent: { date: '2026-11-19', source: 'Lovable partnership, announced 19 Nov', image: true },
   },
   {
+    slug: 'swinburne-innovation-studio',
+    name: 'Swinburne Innovation Studio',
+    title: 'Prize Partner (Swinburne Innovation Studio Prize)',
+    kind: 'supporting',
+    does: 'From idea to investment, Swinburne Innovation Studio backs the entrepreneur in you to explore ideas, solve real-world challenges and turn innovative thinking into successful ventures.',
+    gives: 'The Swinburne Innovation Studio Prize, awarded by our judges.',
+    access: 'The winner is announced with the results on 28 January.',
+    graphic: '/hackathon/announce/swinburne-innovation-studio.jpg',
+    image: '/hackathon/partners/swinburne-innovation-studio.png',
+    alt: 'Swinburne University of Technology Innovation Studio logo',
+    link: 'https://www.swinburne.edu.au/research/platforms-initiatives/innovation-studio/',
+    tile: 'dark',
+    // Jenny Bevis (Senior Coordinator, Innovation Programs) supplied the prize name, one-liner, logos and brand guide for our marketing (email 17 Dec). Reversed logo used on the dark tile as supplied. Welcome post live 17 Dec; Nahid approved listing 17 Dec.
+    consent: { date: '2026-12-17', source: 'Jenny Bevis, Swinburne Innovation Studio, email 17 Dec (name, one-liner, logos supplied for marketing); Nahid approved listing 17 Dec', image: true },
+  },
+  {
     slug: 'perfect-corp',
     name: 'Perfect Corp',
     title: 'Supporting Partner (YouCam API)',
