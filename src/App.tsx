@@ -58,13 +58,15 @@ function AnimatedRoutes() {
 
 /** The app without a router: main.tsx wraps it in BrowserRouter, entry-server.tsx in StaticRouter (prerendering). */
 function App() {
+  const { pathname } = useLocation();
   return (
     <>
       <SmoothScroll />
       <ScrollProgress />
 
       <div className="min-h-screen bg-slate-950 text-slate-100">
-        <Header />
+        {/* The hackathon landing page carries its own single bar (Layout.tsx EventBar landing), so ad visitors see one header. */}
+        {!/^\/hackathon\/?$/.test(pathname) && <Header />}
 
         <main id="main" className="min-h-screen">
           <AnimatedRoutes />
