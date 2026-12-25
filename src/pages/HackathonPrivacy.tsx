@@ -3,7 +3,7 @@ import { EventBar, Meta, PageHero } from './hackathon/Layout';
 import { Bullets, LegalDoc, type LegalSection } from './hackathon/LegalDoc';
 
 const EMAIL = 'nahid@fundexglobal.vc';
-const VERSION = 'Version 1.0 · 1 December 2026';
+const VERSION = 'Version 1.1 · 26 December 2026';
 const linkCls = 'font-semibold text-teal-800 underline';
 
 const sections: LegalSection[] = [
@@ -54,6 +54,7 @@ const sections: LegalSection[] = [
           'To verify winners and pay prizes.',
           'To issue certificates and requested feedback.',
           'To produce aggregate, non-identifying event statistics (for example, registrations by country, or by the club that referred you).',
+          'To measure our own advertising, only if you allow it.',
         ]}
       />,
       'We do not use your information for unrelated marketing unless you separately opt in.',
@@ -79,6 +80,7 @@ const sections: LegalSection[] = [
     clauses: [
       'We use Google Workspace (Google Forms, Sheets, Drive and Gmail) to manage registrations, submissions and email. The event website is hosted on Vercel. We may also use video-hosting, video-call and community-chat services for the event, and participants may choose their own tools for their projects. These services have their own terms and privacy policies.',
       'These providers may store or process information outside Australia, including in the United States and other countries where they operate. We choose established providers and limit who can access event records.',
+      'If you choose “Allow” on the registration page, we use the Meta Pixel, with cookies, to measure whether our Facebook and Instagram ads lead to registrations. Meta receives technical details such as your IP address, browser and the page visited, and the fact that a registration was completed. We do not send Meta your name, email or form answers. If you choose “No thanks”, the Pixel does not load. To change your choice, clear this site’s data in your browser.',
     ],
   },
   {

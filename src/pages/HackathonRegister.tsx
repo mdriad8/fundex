@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import AdMeasurementChoice from './hackathon/AdMeasurementChoice';
 import ApplicationForm from './hackathon/ApplicationForm';
 import { EventBar, Meta, PageHero, Tag } from './hackathon/Layout';
 import { CONTACT_EMAIL, forms } from './hackathon/applications';
+import { trackRegistration } from './hackathon/metaPixel';
 
 const linkCls = 'font-semibold text-teal-800 underline';
 
@@ -71,15 +73,17 @@ export default function HackathonRegister() {
             }
             notice={
               <p className="mt-1">
-                Fundex Global Pty Ltd (Fund&rsquo;ex) collects these details to register you for Beyond the Prompt 2027, check eligibility, match teams and contact you about the event. They are stored in Fund&rsquo;ex&rsquo;s Google Workspace, which may hold data outside Australia. We never sell your details or share them with sponsors. You can ask to see, correct or delete them at any time by emailing{' '}
+                Fundex Global Pty Ltd (Fund&rsquo;ex) collects these details to register you for Beyond the Prompt 2027, check eligibility, match teams and contact you about the event. They are stored in Fund&rsquo;ex&rsquo;s Google Workspace, which may hold data outside Australia. We never sell your details or share them with sponsors. If you allow it, Meta cookies also tell us whether our ads lead to registrations; we never send Meta your name, email or answers. You can ask to see, correct or delete them at any time by emailing{' '}
                 <a href={`mailto:${CONTACT_EMAIL}?subject=Privacy`} className={linkCls}>{CONTACT_EMAIL}</a>. Full details in the{' '}
                 <Link to="/hackathon/privacy" className={linkCls}>Privacy Notice</Link>.
               </p>
             }
             done={(ref) => <Done reference={ref} />}
+            onSaved={trackRegistration}
           />
         </div>
       </section>
+      <AdMeasurementChoice />
     </div>
   );
 }
