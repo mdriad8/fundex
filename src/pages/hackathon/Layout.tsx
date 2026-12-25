@@ -17,15 +17,25 @@ const links = [
 ];
 
 /** Sticky event bar shared by every Beyond the Prompt page (dates + section links). */
-export function EventBar() {
+export function EventBar({ landing = false }: { landing?: boolean }) {
   return (
-    <div className="sticky top-16 sm:top-20 z-30 border-b border-teal-300/25 bg-[#03121a]/95 backdrop-blur">
+    <div className={`sticky z-30 border-b border-teal-300/25 bg-[#03121a]/95 backdrop-blur ${landing ? 'top-0' : 'top-16 sm:top-20'}`}>
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-5 py-2.5 sm:px-8 lg:min-h-[56px]">
-        <Link to="/hackathon" className="hidden shrink-0 flex-col leading-tight xl:flex">
+        {landing && (
+          <Link to="/" aria-label="Fund’ex home" className="shrink-0">
+            <img src="/logo.webp" alt="Fund’ex" width={96} height={32} className="h-7 w-auto sm:h-8" />
+          </Link>
+        )}
+        <Link to="/hackathon" className={`hidden shrink-0 flex-col leading-tight ${landing ? 'min-[1560px]:flex' : 'xl:flex'}`}>
           <span className="font-display text-sm font-black uppercase tracking-wide text-white">Beyond the Prompt 2027</span>
           <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-teal-200">Hackathon starts Sat 23 Jan · 00:00 UTC (11:00 AEDT)</span>
         </Link>
-        <nav aria-label="Beyond the Prompt" className="-mx-2 flex min-w-0 flex-1 items-center overflow-x-auto xl:justify-end">
+        {landing && (
+          <p className="min-w-0 flex-1 font-mono text-[10px] font-bold uppercase leading-snug tracking-[0.08em] text-teal-100 min-[400px]:text-[11px] md:hidden">
+            23–25 Jan · Free · Online
+          </p>
+        )}
+        <nav aria-label="Beyond the Prompt" className={`-mx-2 min-w-0 flex-1 items-center overflow-x-auto xl:justify-end ${landing ? 'hidden md:flex' : 'flex'}`}>
           {links.map((l) =>
             l.to.includes('#') ? (
               <Link

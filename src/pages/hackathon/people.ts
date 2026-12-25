@@ -72,7 +72,18 @@ export type Speaker = Base & {
 /** `org` is left out when the judge asked for a credit without their employer. */
 export type Judge = Base & { role: string; org?: string };
 
-export type TeamMember = Base & { role: string; bio?: string; location?: string; owns?: string[] };
+/** One of a team member's current roles, shown as a badge. `kind` only picks the icon. */
+export type RoleBadge = { title: string; org: string; kind: 'venture' | 'shop' | 'data' | 'research' | 'voice' | 'teach' };
+
+export type TeamMember = Base & {
+  role: string;
+  bio?: string;
+  location?: string;
+  owns?: string[];
+  /** Current roles, as written on their own LinkedIn profile. */
+  titles?: RoleBadge[];
+  linkedin?: string;
+};
 
 export const partners: Partner[] = [
   {
@@ -415,7 +426,18 @@ export const team: TeamMember[] = [
     location: 'Melbourne, Australia',
     owns: ['Sponsors and partnerships', 'Speakers and the judging panel', 'Campus Ambassadors and club partners'],
     link: 'mailto:nahid@fundexglobal.vc',
-    // Add image: '/hackathon/people/nahid.jpg' once the headshot is supplied.
+    linkedin: 'https://www.linkedin.com/in/nahidtanjum/',
+    image: '/hackathon/people/nahid-tanjum.webp',
+    alt: 'Nahid Tanjum, organiser of Beyond the Prompt',
+    // Titles as on his LinkedIn profile, read 25 Dec 2026.
+    titles: [
+      { kind: 'venture', title: 'Founder & Director', org: 'Fund’ex (Fundex Global Pty Ltd)' },
+      { kind: 'shop', title: 'Founder & CEO', org: 'Baazar, AI-run online grocery' },
+      { kind: 'data', title: 'Data Scientist', org: 'Ryan Watson Consulting' },
+      { kind: 'research', title: 'AI & ML Researcher', org: 'Swinburne University of Technology' },
+      { kind: 'voice', title: 'HDR Candidate Representative', org: 'Swinburne Higher Degrees by Research Committee' },
+      { kind: 'teach', title: 'Sessional Teaching Assistant', org: 'Swinburne University of Technology' },
+    ],
     consent: { date: '2026-12-01', source: 'Organiser (self)', image: true },
   },
 ];
