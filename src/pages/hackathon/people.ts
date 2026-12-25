@@ -54,6 +54,8 @@ export type Club = Base & {
   tile: 'dark' | 'light';
 };
 
+export type MediaPartner = Base & { blurb: string; tile: 'dark' | 'light' };
+
 export type Ambassador = Base & {
   institution: string;
   country: string;
@@ -227,6 +229,36 @@ export const partners: Partner[] = [
     tile: 'dark',
     // Marcin Zielinski confirmed the credits in writing (email 16 Dec). Logo not supplied yet, so the tile shows the name; add image when it arrives. Nahid approved the graphic, post and listing 17 Dec.
     consent: { date: '2026-12-16', source: 'Marcin Zielinski, Prelint, email 16 Dec (credits confirmed); Nahid approved listing 17 Dec', image: false },
+  },
+  {
+    slug: 'sendsheep',
+    name: 'SendSheep',
+    title: 'In-kind Sponsor (Support Inbox & Send API)',
+    kind: 'in-kind',
+    does: 'One support inbox and a send API for all your products.',
+    gives: 'SendSheep Builder free for 3 months for every participant: unlimited domains, 25,000 emails a month, no card needed. Winners get Builder free for 1 year.',
+    access: 'The claim link is in the starter kit sent to registered teams. Winners are sent a private code after results are announced on 28 January.',
+    image: '/hackathon/partners/sendsheep.webp',
+    alt: 'SendSheep logo',
+    link: 'https://sendsheep.net',
+    tile: 'dark',
+    // Gonçalo Henriques offered the plans and supplied the wording, claim link and logo pack (emails 22 and 23 Dec). Gonçalo checked this listing and OK'd it by email 25 Dec. Logo is the dark-background version from their pack, on this tile's colour. Nahid approved listing 24 Dec.
+    consent: { date: '2026-12-23', source: 'Gonçalo Henriques, SendSheep, emails 22 and 23 Dec (offer, wording and logo supplied for the sponsor listing) and 25 Dec (listing OK); Nahid approved listing 24 Dec', image: true },
+  },
+];
+
+/** Media partners cover the event. They give builders no tool, so they are listed apart from the builder stack. */
+export const mediaPartners: MediaPartner[] = [
+  {
+    slug: 'web4-club',
+    name: 'Web4 Club',
+    blurb: 'An AI and technology media platform.',
+    image: '/hackathon/partners/web4-club.webp',
+    alt: 'Web4 Club logo',
+    link: 'https://aiweb4.club/en',
+    tile: 'light',
+    // Saman asked for the logo on this page in return for an article (emails 23 Dec). They confirmed the title, wording and link and sent the logos 24 Dec. Nahid approved listing 24 Dec.
+    consent: { date: '2026-12-24', source: 'Saman, Web4 Club, emails 23 and 24 Dec (logo, title, wording and link confirmed); Nahid approved listing 24 Dec', image: true },
   },
 ];
 
