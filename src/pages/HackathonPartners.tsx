@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Handshake, Mail } from 'lucide-react';
 import { EventBar, Meta, PageHero } from './hackathon/Layout';
-import { ambassadors, clubs, communities, imageOf, partners, universities, visible } from './hackathon/people';
+import { ambassadors, clubs, communities, imageOf, mediaPartners, partners, universities, visible } from './hackathon/people';
 import { Avatar, ComingSoon, EventFooter, LogoTile, SectionHead, ShareKit, VisitLink } from './hackathon/PeopleUi';
 
 const PATH = '/hackathon/partners';
@@ -22,6 +22,7 @@ const steps = [
 
 export default function HackathonPartners() {
   const sponsorRows = visible(partners);
+  const media = visible(mediaPartners);
   const network = [...visible(clubs), ...visible(communities), ...visible(universities)];
   const wall = visible(ambassadors);
 
@@ -87,6 +88,28 @@ export default function HackathonPartners() {
               </article>
             ))}
           </div>
+
+          {media.length > 0 && (
+            <div className="mt-14">
+              <h3 className="font-display text-2xl font-black uppercase text-slate-900">Media partners</h3>
+              <p className="mt-2 text-slate-700">Publications sharing Beyond the Prompt with their readers.</p>
+              <ul className="mt-6 grid gap-6 md:grid-cols-2">
+                {media.map((m) => (
+                  <li key={m.slug} id={m.slug} className="flex scroll-mt-40 flex-col rounded-3xl border-2 border-slate-900 bg-white p-6 shadow-[5px_5px_0_#020617]">
+                    <LogoTile src={imageOf(m)} alt={m.alt} tile={m.tile} name={m.name} />
+                    <p className="mt-5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-teal-800">Media Partner</p>
+                    <h4 className="mt-1 font-display text-2xl font-black text-slate-900">{m.name}</h4>
+                    <p className="mt-3 text-slate-700">{m.blurb}</p>
+                    {m.link && (
+                      <div className="mt-5 border-t border-slate-200 pt-4">
+                        <VisitLink href={m.link}>Visit {m.name}</VisitLink>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="mt-14 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
             <div className="rounded-3xl border-2 border-slate-900 bg-teal-400 p-7 shadow-[5px_5px_0_#020617] sm:p-9">
