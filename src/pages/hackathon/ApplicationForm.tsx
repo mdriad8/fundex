@@ -109,9 +109,11 @@ type Props = {
   /** Replaces the default success panel body; receives the reference. */
   done?: (reference: string) => ReactNode;
   submitLabel?: string;
+  /** Called once a real submission has been sent (never for suspected bots). */
+  onSaved?: () => void;
 };
 
-export default function ApplicationForm({ def, consentIntro, notice, done, submitLabel = 'Submit application' }: Props) {
+export default function ApplicationForm({ def, consentIntro, notice, done, submitLabel = 'Submit application', onSaved }: Props) {
   const [values, setValues] = useState<Values>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<State>({ kind: 'idle' });
@@ -159,6 +161,7 @@ export default function ApplicationForm({ def, consentIntro, notice, done, submi
       // Google Forms doesn't send CORS headers, so the response can't be read ("no-cors").
       // A network failure still rejects, which we report; otherwise the response is stored.
       await fetch(GOOGLE_FORM.action, { method: 'POST', mode: 'no-cors', body: toGoogleFormData(def, values, reference) });
+      onSaved?.();
       setState({ kind: 'done', id: reference });
     } catch {
       setState({ kind: 'error', message: `We couldn’t send your form. Please check your connection and try again, or email ${CONTACT_EMAIL}.` });
