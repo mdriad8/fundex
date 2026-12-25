@@ -68,6 +68,15 @@ export default function HackathonTeam() {
                   <p className="mt-1 font-semibold text-slate-800">{p.role}</p>
                   {p.location && <p className="font-mono text-xs uppercase tracking-wider text-slate-600">{p.location}</p>}
                   {p.bio && <p className="mt-3 text-slate-700">{p.bio}</p>}
+                  {p.titles && (
+                    <ul className="mt-4 space-y-1 text-sm text-slate-700">
+                      {p.titles.map((t) => (
+                        <li key={t.title + t.org}>
+                          <span className="font-semibold text-slate-900">{t.title}</span>, {t.org}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
                 <div>
                   {p.owns && (

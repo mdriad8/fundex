@@ -2,14 +2,21 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  BarChart3,
+  BrainCircuit,
   ChevronDown,
   FlaskConical,
+  GraduationCap,
   Lightbulb,
+  Linkedin,
   Lock,
+  MapPin,
   Medal,
+  Megaphone,
   Rocket,
   Scale,
   ShieldCheck,
+  ShoppingBasket,
   Sparkles,
   Trophy,
   Wrench,
@@ -20,7 +27,7 @@ import Blocks from '../components/hackathon/Blocks';
 import { Cloud, Plane, Stars } from '../components/hackathon/Sky';
 import { useMinWidth, useScrollProgress } from '../components/cinema/useScrollProgress';
 import { EventBar, PREVIEW } from './hackathon/Layout';
-import { imageOf, partners, visible } from './hackathon/people';
+import { imageOf, partners, team, visible, type RoleBadge } from './hackathon/people';
 import { END, REG_CLOSE, REG_OPEN, START } from './hackathon/dates';
 import Seo from '../seo/Seo';
 
@@ -44,6 +51,8 @@ const stats = [
   { value: '1–4', unit: 'people', label: 'Per team' },
   { value: 'A$0', unit: '', label: 'To enter, and no paid tools needed' },
 ];
+
+const heroFacts = ['48 hours', '100% online', 'Beginners welcome', 'No-code welcome'];
 
 const cities: { city: string; tz: string; au?: boolean }[] = [
   { city: 'Melbourne', tz: 'Australia/Melbourne', au: true },
@@ -135,6 +144,15 @@ const faqs = [
   { q: 'Is this a startup or investment programme?', a: 'No. It’s a learning hackathon. There’s no equity, no investment offer and no obligation to work with Fundex.' },
 ];
 
+const badgeIcon: Record<RoleBadge['kind'], typeof Rocket> = {
+  venture: Rocket,
+  shop: ShoppingBasket,
+  data: BarChart3,
+  research: BrainCircuit,
+  voice: Megaphone,
+  teach: GraduationCap,
+};
+
 /* ------------------------------------------------------------- helpers */
 
 function useFormatted(utc: string, opts: Intl.DateTimeFormatOptions) {
@@ -171,7 +189,7 @@ function Countdown() {
     return () => window.clearInterval(id);
   }, []);
   if (left === null) return null;
-  if (left === 0) return <p className="font-mono text-teal-300">Hacking is live.</p>;
+  if (left === 0) return <span className="text-teal-300">hacking is live</span>;
   const parts = [
     [Math.floor(left / 86400), 'd'],
     [Math.floor((left % 86400) / 3600), 'h'],
@@ -179,16 +197,9 @@ function Countdown() {
     [left % 60, 's'],
   ] as const;
   return (
-    <p className="font-mono text-sm sm:text-base text-slate-300" role="timer" aria-label="Countdown to the start">
-      <span className="text-teal-300">$</span> T-minus{' '}
-      {parts.map(([v, u]) => (
-        <span key={u} className="mr-2 inline-block tabular-nums">
-          <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-white">{String(v).padStart(2, '0')}</span>
-          <span className="ml-0.5 text-slate-400">{u}</span>
-        </span>
-      ))}
-      <span className="hk-twinkle text-teal-300" aria-hidden="true">▌</span>
-    </p>
+    <span className="whitespace-nowrap text-teal-200 tabular-nums" role="timer" aria-label="Countdown to the start">
+      starts in {parts[0][0]}d {String(parts[1][0]).padStart(2, '0')}h {String(parts[2][0]).padStart(2, '0')}m
+    </span>
   );
 }
 
@@ -226,9 +237,10 @@ export default function Hackathon() {
   const desktop = useMinWidth(1024);
   const skyRef = useRef<HTMLElement>(null);
   useScrollProgress(skyRef, 'through', undefined, desktop);
+  const organiser = visible(team)[0];
 
   return (
-    <div className="pt-20">
+    <div>
       <Seo path="/hackathon" noindex={PREVIEW} />
 
       {PREVIEW && (
@@ -239,7 +251,7 @@ export default function Hackathon() {
         </div>
       )}
 
-      <EventBar />
+      <EventBar landing />
 
       {/* ============ HERO: night sky, block letters, rising globe ============ */}
       <section className="relative overflow-hidden bg-[#03121a]">
@@ -251,15 +263,15 @@ export default function Hackathon() {
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 pt-16 sm:pt-20 text-center">
           <div className="fade-up" style={fade(0)}>
             <span className="inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-teal-300/10 px-4 py-1.5 font-mono text-[11px] sm:text-xs uppercase tracking-[0.25em] text-teal-200">
-              Fund'ex presents
+              Free global AI hackathon · 23–25 Jan 2027
             </span>
           </div>
 
           <h1 className="mt-6 fade-up" style={fade(120)}>
-            <span className="hk-chunky block font-display font-black uppercase leading-[0.86] tracking-[-0.035em] text-[3.1rem] min-[400px]:text-[3.6rem] sm:text-[6.5rem] lg:text-[9.5rem]">
+            <span className="hk-chunky block font-display font-black uppercase leading-[0.86] tracking-[-0.035em] text-[3.1rem] min-[400px]:text-[3.6rem] sm:text-[5.5rem] lg:text-[7.75rem]">
               Beyond
             </span>
-            <span className="hk-chunky block font-display font-black uppercase leading-[0.86] tracking-[-0.035em] text-[3.1rem] min-[400px]:text-[3.6rem] sm:text-[6.5rem] lg:text-[9.5rem]">
+            <span className="hk-chunky block font-display font-black uppercase leading-[0.86] tracking-[-0.035em] text-[3.1rem] min-[400px]:text-[3.6rem] sm:text-[5.5rem] lg:text-[7.75rem]">
               the Prompt
             </span>
           </h1>
@@ -267,18 +279,28 @@ export default function Hackathon() {
           <p className="mt-6 font-mono text-sm sm:text-lg uppercase tracking-[0.2em] text-teal-200 fade-up" style={fade(260)}>
             Think big. Prove small.
           </p>
-          <p className="mx-auto mt-4 max-w-xl text-base sm:text-lg text-slate-300 fade-up" style={fade(360)}>
-            A free, online, 48-hour AI &amp; automation hackathon. Bring a big idea and prove the first piece works.
+          <p className="mx-auto mt-4 max-w-2xl text-lg sm:text-xl text-white fade-up" style={fade(360)}>
+            Build one working AI tool in 48 hours. Free, online and open to beginners, with up to A$500K in prizes &amp; partner perks.
           </p>
+          <ul className="mx-auto mt-5 grid max-w-xs grid-cols-2 gap-2 sm:flex sm:max-w-2xl sm:flex-wrap sm:items-center sm:justify-center fade-up" style={fade(420)} aria-label="Key facts">
+            {heroFacts.map((f) => (
+              <li key={f} className="rounded-full text-center border border-teal-300/40 bg-teal-300/10 px-3.5 py-1.5 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-teal-100">
+                {f}
+              </li>
+            ))}
+          </ul>
 
-          <div className="mt-8 flex flex-col items-center gap-5 fade-up" style={fade(480)}>
-            <div className="flex flex-col sm:flex-row items-center gap-4">
-              <RegisterButton />
-              <a href="#sponsor" className="font-mono text-sm uppercase tracking-wider text-teal-200 underline decoration-teal-300/40 underline-offset-8 hover:text-white">
-                Sponsor us →
-              </a>
-            </div>
-            <Countdown />
+          <div className="mt-8 flex flex-col items-center gap-3 fade-up" style={fade(480)}>
+            <RegisterButton />
+            <p className="font-mono text-xs sm:text-sm text-slate-300">
+              Registration closes 20 Jan · <Countdown />
+            </p>
+            <p className="max-w-md text-sm text-slate-400">
+              Anyone 18+ can join from anywhere. Prize teams need one member in Australia, and we help you find one.
+            </p>
+            <a href="#organiser" className="font-mono text-xs uppercase tracking-[0.14em] text-teal-200 underline decoration-teal-300/40 underline-offset-4 hover:text-white">
+              Organised by Fund’ex · Melbourne, Australia
+            </a>
           </div>
         </div>
 
@@ -312,6 +334,31 @@ export default function Hackathon() {
           ))}
         </div>
       </div>
+
+      {/* ============ BACKED BY ============ */}
+      <section className="border-b-2 border-slate-950 bg-[#03121a] px-5 py-7 sm:px-8" aria-label="Partners">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 lg:flex-row lg:gap-8">
+          <p className="shrink-0 font-mono text-xs font-bold uppercase tracking-[0.22em] text-teal-200">Tools &amp; prizes from</p>
+          <ul className="flex flex-1 flex-wrap items-center justify-center gap-3 lg:justify-start">
+            {visible(partners)
+              .filter((p) => imageOf(p))
+              .slice(0, 8)
+              .map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    to={`/hackathon/partners#${p.slug}`}
+                    className={`grid h-12 w-[8.5rem] place-items-center rounded-xl border px-4 transition-transform hover:-translate-y-0.5 ${p.tile === 'light' ? 'border-white bg-white' : 'border-white/15 bg-white/[0.04]'}`}
+                  >
+                    <img src={imageOf(p)} alt={p.alt ?? p.name} loading="lazy" className="max-h-7 max-w-full object-contain" />
+                  </Link>
+                </li>
+              ))}
+          </ul>
+          <Link to="/hackathon/partners" className="shrink-0 font-mono text-xs font-bold uppercase tracking-wider text-teal-200 underline underline-offset-4 hover:text-white">
+            All partners →
+          </Link>
+        </div>
+      </section>
 
       {/* ============ STATS (MLH style) ============ */}
       <section className="hk-paper relative overflow-hidden px-5 sm:px-8 py-20 sm:py-28" aria-labelledby="stats-title">
@@ -353,10 +400,10 @@ export default function Hackathon() {
           <Reveal>
             <Tag dark>Build from anywhere</Tag>
             <h2 id="anywhere-title" className="font-display text-4xl sm:text-6xl font-black uppercase leading-[0.95] tracking-tight text-white">
-              One world. <span className="text-teal-300">One Aussie</span> on every prize team.
+              Join from <span className="text-teal-300">anywhere.</span>
             </h2>
             <p className="mt-5 text-lg text-slate-300 leading-relaxed">
-              Anyone 18+ can join, from anywhere. To compete for prizes, each team needs at least one contributing member who lives in Australia.
+              Anyone 18+ can join, from any country. To compete for prizes, each team needs at least one contributing member who lives in Australia.
               No Aussie teammate yet? Tick “match me” and we’ll connect you in a matching round.
             </p>
             <p className="mt-4 text-slate-400">No Australian member? You can still enter as a <span className="text-white">Showcase entry</span>, with feedback and certificates.</p>
@@ -364,10 +411,10 @@ export default function Hackathon() {
           <Reveal delay={150}>
             <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-slate-400">Kick-off, local time</p>
             <ul className="grid grid-cols-2 gap-3">
-              {cities.map((c) => (
+              {cities.map((c, i) => (
                 <li
                   key={c.city}
-                  className={`rounded-xl border px-4 py-3 ${c.au ? 'border-teal-300/50 bg-teal-300/10' : 'border-white/10 bg-white/[0.03]'}`}
+                  className={`rounded-xl border px-4 py-3 ${i > 3 ? 'hidden sm:block ' : ''}${c.au ? 'border-teal-300/50 bg-teal-300/10' : 'border-white/10 bg-white/[0.03]'}`}
                 >
                   <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-slate-400">
                     {c.city} {c.au && <span className="text-teal-300">✦</span>}
@@ -526,7 +573,8 @@ export default function Hackathon() {
               Prizes worth building for
             </h2>
             <p className="mt-4 font-mono text-sm uppercase tracking-[0.18em] text-teal-700">Up to A$500K in prizes &amp; partner perks</p>
-            <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600">Estimated total value at public prices, not cash, if 1,500 people register and claim everything they can. Some perks are limited. Individual prize amounts are announced soon.</p>
+            <p className="mx-auto mt-4 inline-block rounded-full border-2 border-slate-900 bg-white px-4 py-1.5 text-sm font-semibold text-slate-900">Individual prize amounts are announced soon.</p>
+            <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600">The A$500K is the estimated total value at public prices, not cash, if 1,500 people register and claim everything they can. Some perks are limited.</p>
           </Reveal>
           <div className="mt-14 grid items-end gap-6 md:grid-cols-3">
             {[1, 0, 2].map((idx) => {
@@ -569,6 +617,9 @@ export default function Hackathon() {
             <p className="mt-5 text-lg text-slate-300 leading-relaxed">
               At least two independent human judges score each project. Pitch polish, expensive models and team size earn nothing extra. Judges will be announced once confirmed.
             </p>
+            <div className="mt-8">
+              <RegisterButton />
+            </div>
           </Reveal>
           <Reveal delay={120}>
             <ul className="space-y-4 rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
@@ -590,6 +641,99 @@ export default function Hackathon() {
         </div>
       </section>
 
+      {/* ============ ORGANISER ============ */}
+      {organiser && (
+        <section id="organiser" className="hk-paper relative overflow-hidden px-5 sm:px-8 py-16 sm:py-20" aria-labelledby="organiser-title">
+          <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[minmax(0,280px)_1fr] lg:gap-16">
+            {/* photo card */}
+            <Reveal variant="zoom" className="mx-auto w-full max-w-[200px] sm:max-w-[280px] lg:max-w-none">
+              <div className="relative">
+                <div className="absolute inset-0 translate-x-4 translate-y-4 rotate-2 rounded-[2rem] border-2 border-slate-900 bg-teal-400" aria-hidden="true" />
+                <figure className="relative -rotate-2 overflow-hidden rounded-[2rem] border-2 border-slate-900 bg-[#03121a] shadow-[0_30px_50px_-20px_rgba(15,23,42,0.45)]">
+                  {imageOf(organiser) ? (
+                    <img src={imageOf(organiser)} alt={organiser.alt ?? organiser.name} width={600} height={600} loading="lazy" className="aspect-square w-full object-cover" />
+                  ) : (
+                    <div className="grid aspect-square w-full place-items-center bg-teal-100 font-display text-7xl font-black text-teal-900" role="img" aria-label={organiser.name}>
+                      {organiser.name.split(' ').map((w) => w[0]).join('')}
+                    </div>
+                  )}
+                  <figcaption className="flex items-center justify-between gap-2 border-t-2 border-slate-900 bg-[#03121a] px-4 py-3 sm:px-5 sm:py-4">
+                    <span className="font-display text-sm font-black uppercase tracking-wide text-white sm:text-lg">{organiser.name}</span>
+                    {organiser.location && (
+                      <span className="hidden items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-teal-200 sm:inline-flex">
+                        <MapPin size={13} aria-hidden="true" /> {organiser.location.split(',')[0]}
+                      </span>
+                    )}
+                  </figcaption>
+                </figure>
+                <span className="absolute -right-3 -top-5 rotate-6 rounded-full border-2 border-slate-900 bg-slate-900 px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-teal-300 shadow-[4px_4px_0_#14b8a6]">
+                  ✦ Organiser
+                </span>
+              </div>
+            </Reveal>
+
+            {/* who he is */}
+            <div>
+              <Reveal>
+                <Tag>Who&rsquo;s behind it</Tag>
+                <h2 id="organiser-title" className="font-display text-4xl sm:text-5xl font-black uppercase leading-[0.95] tracking-tight text-slate-900">
+                  Meet your <span className="hk-chunky-dark text-white">organiser.</span>
+                </h2>
+                <p className="mt-6 font-display text-2xl font-bold text-slate-900">
+                  {organiser.name}
+                  <span className="mt-1 block font-mono text-xs font-bold uppercase tracking-[0.18em] text-teal-700 sm:ml-3 sm:mt-0 sm:inline sm:align-middle">Organiser &amp; Founding Director</span>
+                </p>
+                <p className="mt-3 max-w-2xl text-lg leading-relaxed text-slate-600">
+                  Nahid founded Fund&rsquo;ex in Melbourne and runs Beyond the Prompt end to end. He builds AI systems for a living, runs his own AI-run startup and researches machine learning at Swinburne, so the event is built around one thing: what actually runs.
+                </p>
+              </Reveal>
+              {organiser.titles && (
+                <>
+                  <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                    {organiser.titles.slice(0, 2).map((t) => {
+                      const Icon = badgeIcon[t.kind];
+                      return (
+                        <li key={t.title + t.org} className="flex items-center gap-3 rounded-2xl border-2 border-slate-900 bg-white p-4 shadow-[4px_4px_0_#14b8a6]">
+                          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-slate-900 text-teal-300">
+                            <Icon size={22} aria-hidden="true" />
+                          </span>
+                          <span>
+                            <span className="block font-display text-lg font-bold leading-tight text-slate-900">{t.title}</span>
+                            <span className="mt-0.5 block text-sm leading-snug text-slate-600">{t.org}</span>
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <p className="mt-6 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Also</p>
+                  <ul className="mt-2 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                    {organiser.titles.slice(2).map((t) => {
+                      const Icon = badgeIcon[t.kind];
+                      return (
+                        <li key={t.title + t.org} className="flex items-start gap-2.5 border-b border-slate-900/10 pb-2 text-sm leading-snug text-slate-600">
+                          <Icon size={16} className="mt-0.5 shrink-0 text-teal-700" aria-hidden="true" />
+                          <span>
+                            <span className="font-semibold text-slate-900">{t.title}</span>, {t.org}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+              )}
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <RegisterButton light />
+                {organiser.linkedin && (
+                  <a href={organiser.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-slate-900 underline underline-offset-4 hover:text-teal-800">
+                    <Linkedin size={15} aria-hidden="true" /> LinkedIn
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ============ GET INVOLVED ============ */}
       <section id="get-involved" className="relative overflow-hidden bg-[#03121a] px-5 sm:px-8 py-24 sm:py-28" aria-labelledby="involve-title">
         <Stars count={50} seed={31} />
@@ -608,12 +752,12 @@ export default function Hackathon() {
               <Reveal key={r.n} delay={i * 70}>
                 <Link
                   to={r.to}
-                  className="group flex h-full flex-col rounded-2xl border border-teal-300/25 bg-white/[0.03] p-5 transition-all hover:-translate-y-1 hover:border-teal-300 hover:bg-teal-300/[0.06]"
+                  className="group flex h-full items-center justify-between gap-3 rounded-2xl border border-teal-300/25 bg-white/[0.03] p-4 transition-all hover:-translate-y-1 hover:border-teal-300 hover:bg-teal-300/[0.06] sm:flex-col sm:items-stretch sm:justify-start sm:p-5"
                 >
-                  <span className="font-mono text-xs font-bold text-teal-300">{r.n} //</span>
-                  <span className="mt-3 font-display text-xl font-bold text-white">{r.title}</span>
-                  <span className="mt-2 flex-1 text-sm text-slate-400">{r.text}</span>
-                  <span className="mt-4 inline-flex items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-teal-300">
+                  <span className="hidden font-mono text-xs font-bold text-teal-300 sm:block">{r.n} //</span>
+                  <span className="font-display text-lg font-bold text-white sm:mt-3 sm:text-xl">{r.title}</span>
+                  <span className="mt-2 hidden flex-1 text-sm text-slate-400 sm:block">{r.text}</span>
+                  <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-teal-300 sm:mt-4">
                     Apply <ArrowRight className="transition-transform group-hover:translate-x-1" size={14} />
                   </span>
                 </Link>
@@ -651,7 +795,7 @@ export default function Hackathon() {
                 Request the prospectus <ArrowRight size={18} />
               </a>
             </Reveal>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="hidden gap-4 sm:grid sm:grid-cols-2">
               {tiers.map((t, i) => (
                 <Reveal key={t.name} delay={i * 90}>
                   <div className="h-full rounded-2xl border-2 border-slate-950 bg-[#f0fdfa] p-5 shadow-[5px_5px_0_#020617]">
