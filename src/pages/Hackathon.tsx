@@ -40,7 +40,7 @@ const ticker = ['AI', 'Automation', 'No-code welcome', '48 hours', 'Fully online
 
 const stats = [
   { value: '48', unit: 'hours', label: 'Kick-off to submission' },
-  { value: 'TBA', unit: '', label: 'Prizes, announced soon' },
+  { value: 'Up to A$500K', unit: '', label: 'In prizes & partner perks' },
   { value: '1–4', unit: 'people', label: 'Per team' },
   { value: 'A$0', unit: '', label: 'To enter, and no paid tools needed' },
 ];
@@ -525,7 +525,8 @@ export default function Hackathon() {
             <h2 id="prizes-title" className="font-display text-4xl sm:text-6xl font-black uppercase leading-[0.95] tracking-tight text-slate-900">
               Prizes worth building for
             </h2>
-            <p className="mt-4 font-mono text-sm uppercase tracking-[0.18em] text-teal-700">Prize amounts and partner prizes announced soon</p>
+            <p className="mt-4 font-mono text-sm uppercase tracking-[0.18em] text-teal-700">Up to A$500K in prizes &amp; partner perks</p>
+            <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600">Estimated total value at public prices, not cash, if 1,500 people register and claim everything they can. Some perks are limited. Individual prize amounts are announced soon.</p>
           </Reveal>
           <div className="mt-14 grid items-end gap-6 md:grid-cols-3">
             {[1, 0, 2].map((idx) => {
