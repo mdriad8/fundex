@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
-import { CONTACT_EMAIL, GOOGLE_FORM, allFields, makeReference, toGoogleFormData, validate, type Field, type FormDef } from './applications';
+import { CONTACT_EMAIL, allFields, validate, type Field, type FormDef } from './applications';
 
 type Values = Record<string, string | boolean | string[]>;
 type State = { kind: 'idle' } | { kind: 'sending' } | { kind: 'done'; id: string } | { kind: 'error'; message: string };
-
-/** Humans take longer than this to fill in a form; faster submissions are treated as bots. */
-const MIN_FILL_MS = 4000;
 
 const inputCls =
   'w-full rounded-xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-teal-300/60 aria-[invalid=true]:border-rose-600';
@@ -150,22 +147,27 @@ export default function ApplicationForm({ def, consentIntro, notice, done, submi
       });
       return;
     }
-    // Bots: the hidden honeypot is filled in, or the form was completed impossibly fast. Show success, save nothing.
-    if (honeypot.current?.value || Date.now() - startedAt.current < MIN_FILL_MS) {
-      setState({ kind: 'done', id: makeReference(def.kind) });
-      return;
-    }
     setState({ kind: 'sending' });
-    const reference = makeReference(def.kind);
+    // Our own server checks the form and saves it (api/apply.ts), so "done" is only shown once it is really saved.
+    let result: { ok?: boolean; reference?: string; message?: string; errors?: Record<string, string> };
     try {
-      // Google Forms doesn't send CORS headers, so the response can't be read ("no-cors").
-      // A network failure still rejects, which we report; otherwise the response is stored.
-      await fetch(GOOGLE_FORM.action, { method: 'POST', mode: 'no-cors', body: toGoogleFormData(def, values, reference) });
-      onSaved?.();
-      setState({ kind: 'done', id: reference });
+      const res = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: def.kind, values, website: honeypot.current?.value ?? '', filledInMs: Date.now() - startedAt.current }),
+      });
+      result = await res.json();
     } catch {
       setState({ kind: 'error', message: `We couldn’t send your form. Please check your connection and try again, or email ${CONTACT_EMAIL}.` });
+      return;
     }
+    if (result.ok && result.reference) {
+      onSaved?.();
+      setState({ kind: 'done', id: result.reference });
+      return;
+    }
+    if (result.errors) setErrors(result.errors);
+    setState({ kind: 'error', message: result.message ?? `We couldn’t send your form. Please email ${CONTACT_EMAIL}.` });
   }
 
   if (state.kind === 'done') {
@@ -241,13 +243,14 @@ export default function ApplicationForm({ def, consentIntro, notice, done, submi
         disabled={state.kind === 'sending'}
         className="group mt-8 inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-slate-950 bg-teal-400 px-7 py-4 font-mono text-sm sm:text-base font-bold uppercase tracking-wider text-slate-950 shadow-[6px_6px_0_#020617] transition-all hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[3px_3px_0_#020617] disabled:opacity-60"
       >
+        {/* The words sit in their own <span>: browser translation replaces loose text, and React then crashed to a blank page here. */}
         {state.kind === 'sending' ? (
           <>
-            <Loader2 className="animate-spin" size={18} /> Sending…
+            <Loader2 className="animate-spin" size={18} /> <span>Sending…</span>
           </>
         ) : (
           <>
-            {submitLabel} <ArrowRight className="transition-transform group-hover:translate-x-1" size={18} />
+            <span>{submitLabel}</span> <ArrowRight className="transition-transform group-hover:translate-x-1" size={18} />
           </>
         )}
       </button>
