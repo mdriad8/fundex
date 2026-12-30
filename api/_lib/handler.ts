@@ -107,7 +107,7 @@ async function rateCheck(store: RateStore, id: string, rules: RateRule[], log: D
   }
 }
 
-async function readBody(request: Request): Promise<Record<string, unknown> | 'too-large' | 'unsupported' | 'bad'> {
+export async function readBody(request: Request): Promise<Record<string, unknown> | 'too-large' | 'unsupported' | 'bad'> {
   const type = (request.headers.get('content-type') ?? '').toLowerCase();
   if (!ALLOWED_TYPES.some((t) => type.includes(t))) return 'unsupported';
   const declared = Number(request.headers.get('content-length') ?? '0');
